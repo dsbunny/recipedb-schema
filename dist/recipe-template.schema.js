@@ -1,9 +1,35 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
 import * as z from 'zod';
 import { BaseParamsSchema } from '@dsbunny/recipe-schema';
+import { TranscoderThreeFilterSchema } from '@dsbunny/transcoder-three-schema';
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
 export var RecipeTemplateSchema;
 (function (RecipeTemplateSchema_1) {
+    RecipeTemplateSchema_1.MediaCanvasFilterSchema = z.object({
+        '@type': z.literal('MediaCanvasFilter')
+            .describe('Type of the media canvas filter object'),
+        canvas_ids: z.array(z.uuid()).min(1).max(1000)
+            .describe('Array of canvas IDs'),
+        filters: z.array(TranscoderThreeFilterSchema).min(1).max(16)
+            .describe('Array of filters to apply to the canvas'),
+    }).register(dsbunnyRegistry, {
+        id: 'MediaCanvasFilterSchema',
+        description: 'Media canvas filter schema.',
+    });
+    RecipeTemplateSchema_1.MediaCanvasTranscodeHintSchema = z.object({
+        '@type': z.literal('MediaCanvasTranscodeHint')
+            .describe('Type of the media canvas transcode hint object'),
+        canvas_ids: z.array(z.uuid())
+            .describe('Array of canvas IDs'),
+        mime_type: z.string().min(3).max(2048)
+            .regex(/^[ \t]*[!#$%&'*+.^_`|~0-9A-Za-z-]+\/[!#$%&'*+.^_`|~0-9A-Za-z-]+[ \t]*(?:;[ \t]*(?!codecs[ \t]*=)[!#$%&'*+.^_`|~0-9A-Za-z-]+[ \t]*=[ \t]*(?:[!#$%&'*+.^_`|~0-9A-Za-z-]+|"(?:[\t\x20-\x21\x23-\x5b\x5d-\x7e]|\\[\t\x20-\x7e])*")[ \t]*)*$/i)
+            .describe('Target media type without a codecs parameter'),
+        codecs: z.array(z.string().min(3).max(512))
+            .describe('Target codecs for the canvas'),
+    }).register(dsbunnyRegistry, {
+        id: 'MediaCanvasTranscodeHintSchema',
+        description: 'Media canvas transcode hint schema.',
+    });
     RecipeTemplateSchema_1.MediaTemplateSchema = z.object({
         '@type': z.literal('MediaTemplate')
             .describe('Type of the media template object'),
@@ -16,6 +42,12 @@ export var RecipeTemplateSchema;
         // WARNING: 86400 seconds is the maximum duration of a media template
         duration_seconds: z.number().min(1).max(86400)
             .describe('Duration of the asset in seconds'),
+        // Note `canvas_filters` and `canvas_transcode_hints` can
+        // reference different sets of `canvas_id` values.
+        canvas_filters: RecipeTemplateSchema_1.MediaCanvasFilterSchema.array().optional()
+            .describe('Array of canvas filters'),
+        canvas_transcode_hints: RecipeTemplateSchema_1.MediaCanvasTranscodeHintSchema.array().optional()
+            .describe('Array of transcode hints for the canvas'),
     }).register(dsbunnyRegistry, {
         id: 'MediaTemplateSchema',
         description: 'Media template schema.',

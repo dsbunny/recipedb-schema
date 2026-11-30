@@ -23,7 +23,8 @@
 		"@dsbunny/error-schema": "github:dsbunny/error-schema#9f22488",
 		"@dsbunny/patch-schema": "github:dsbunny/patch-schema#4719667",
 		"@dsbunny/net-schema": "github:dsbunny/net-schema#89cb233",
-		"@dsbunny/recipe-schema": "github:dsbunny/recipe-schema#b53b851",
+		"@dsbunny/recipe-schema": "github:dsbunny/recipe-schema#6e05e4b",
+		"@dsbunny/transcoder-three-schema": "github:dsbunny/transcoder-three-schema#7f48cc2",
 		"@dsbunny/webhook-schema": "github:dsbunny/webhook-schema#545a076",
 		"@dsbunny/zod-registry": "github:dsbunny/zod-registry#0873db4",
 		"typescript": "^5.9.3",
@@ -34,6 +35,7 @@
 		"@dsbunny/patch-schema": "github:dsbunny/patch-schema",
 		"@dsbunny/net-schema": "github:dsbunny/net-schema",
 		"@dsbunny/recipe-schema": "github:dsbunny/recipe-schema",
+		"@dsbunny/transcoder-three-schema": "github:dsbunny/transcoder-three-schema",
 		"@dsbunny/webhook-schema": "github:dsbunny/webhook-schema",
 		"@dsbunny/zod-registry": "github:dsbunny/zod-registry",
 		"zod": "^4.3.0"

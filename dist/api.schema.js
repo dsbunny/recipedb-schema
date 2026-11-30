@@ -48,6 +48,7 @@ export const CanvasViewportRecordArraySchema = z.array(CanvasViewportRecordSchem
 });
 export const PlaylistInputSchema = RecipeSchema.PlaylistSchema.omit({
     playlist_id: true,
+    is_derived: true,
 }).extend({
     '@type': z.literal('PlaylistInput')
         .describe('Type of the playlist input object'),
@@ -107,6 +108,18 @@ export const RecipeOutputDescriptorSchema = z.object({
 }).register(dsbunnyRegistry, {
     id: 'RecipeOutputDescriptorSchema',
     description: 'Canvas and viewport for one output recipe',
+});
+export const DerivedPlaylistAssignmentSchema = z.object({
+    '@type': z.literal('DerivedPlaylistAssignment'),
+    scheduled_playlist_id: z.uuid()
+        .describe('Scheduled playlist to replace for the specified outputs'),
+    playlist: RecipeSchema.PlaylistSchema.extend({ is_derived: z.literal(true) })
+        .describe('Derived playlist to use for these outputs'),
+    viewports: z.array(RecipeOutputDescriptorSchema).min(1)
+        .describe('Canvas and viewport pairs receiving this playlist'),
+}).register(dsbunnyRegistry, {
+    id: 'DerivedPlaylistAssignmentSchema',
+    description: 'A derived playlist assigned to specific recipe outputs',
 });
 export const RecipeOutputRecordSchema = z.object({
     '@type': z.literal('RecipeOutputRecord')
@@ -247,6 +260,8 @@ export const CreateRecipeBodySchema = z.object({
         .describe('Tenant ID'),
     recipe_input: RecipeInputSchema
         .describe('The common input and baked schedule for this publish.'),
+    derived_playlists: z.array(DerivedPlaylistAssignmentSchema).optional()
+        .describe('Derived playlist replacements for specific schedules and viewports.'),
     expires: z.iso.datetime().optional()
         .describe('Optional expiration date of the recipes'),
 }).register(dsbunnyRegistry, {

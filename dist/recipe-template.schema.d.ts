@@ -1,11 +1,54 @@
 import * as z from 'zod';
 export declare namespace RecipeTemplateSchema {
+    const MediaCanvasFilterSchema: z.ZodObject<{
+        '@type': z.ZodLiteral<"MediaCanvasFilter">;
+        canvas_ids: z.ZodArray<z.ZodUUID>;
+        filters: z.ZodArray<z.ZodObject<{
+            '@type': z.ZodLiteral<"TranscoderThreeFilter">;
+            sx: z.ZodOptional<z.ZodNumber>;
+            sy: z.ZodOptional<z.ZodNumber>;
+            sWidth: z.ZodNumber;
+            sHeight: z.ZodNumber;
+            dx: z.ZodOptional<z.ZodNumber>;
+            dy: z.ZodOptional<z.ZodNumber>;
+            dWidth: z.ZodNumber;
+            dHeight: z.ZodNumber;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+    const MediaCanvasTranscodeHintSchema: z.ZodObject<{
+        '@type': z.ZodLiteral<"MediaCanvasTranscodeHint">;
+        canvas_ids: z.ZodArray<z.ZodUUID>;
+        mime_type: z.ZodString;
+        codecs: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>;
+    type MediaCanvasTranscodeHint = z.infer<typeof MediaCanvasTranscodeHintSchema>;
     const MediaTemplateSchema: z.ZodObject<{
         '@type': z.ZodLiteral<"MediaTemplate">;
         asset_id: z.ZodUUID;
         version: z.ZodNumber;
         params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
         duration_seconds: z.ZodNumber;
+        canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            '@type': z.ZodLiteral<"MediaCanvasFilter">;
+            canvas_ids: z.ZodArray<z.ZodUUID>;
+            filters: z.ZodArray<z.ZodObject<{
+                '@type': z.ZodLiteral<"TranscoderThreeFilter">;
+                sx: z.ZodOptional<z.ZodNumber>;
+                sy: z.ZodOptional<z.ZodNumber>;
+                sWidth: z.ZodNumber;
+                sHeight: z.ZodNumber;
+                dx: z.ZodOptional<z.ZodNumber>;
+                dy: z.ZodOptional<z.ZodNumber>;
+                dWidth: z.ZodNumber;
+                dHeight: z.ZodNumber;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            '@type': z.ZodLiteral<"MediaCanvasTranscodeHint">;
+            canvas_ids: z.ZodArray<z.ZodUUID>;
+            mime_type: z.ZodString;
+            codecs: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>>>;
     }, z.core.$strip>;
     type MediaTemplate = z.infer<typeof MediaTemplateSchema>;
     const PlaylistTemplateSchema: z.ZodObject<{
@@ -18,6 +61,27 @@ export declare namespace RecipeTemplateSchema {
             version: z.ZodNumber;
             params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
             duration_seconds: z.ZodNumber;
+            canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                '@type': z.ZodLiteral<"MediaCanvasFilter">;
+                canvas_ids: z.ZodArray<z.ZodUUID>;
+                filters: z.ZodArray<z.ZodObject<{
+                    '@type': z.ZodLiteral<"TranscoderThreeFilter">;
+                    sx: z.ZodOptional<z.ZodNumber>;
+                    sy: z.ZodOptional<z.ZodNumber>;
+                    sWidth: z.ZodNumber;
+                    sHeight: z.ZodNumber;
+                    dx: z.ZodOptional<z.ZodNumber>;
+                    dy: z.ZodOptional<z.ZodNumber>;
+                    dWidth: z.ZodNumber;
+                    dHeight: z.ZodNumber;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                '@type': z.ZodLiteral<"MediaCanvasTranscodeHint">;
+                canvas_ids: z.ZodArray<z.ZodUUID>;
+                mime_type: z.ZodString;
+                codecs: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>>>;
         }, z.core.$strip>>;
     }, z.core.$strip>;
     type PlaylistTemplate = z.infer<typeof PlaylistTemplateSchema>;
@@ -83,6 +147,27 @@ export declare namespace RecipeTemplateSchema {
                 version: z.ZodNumber;
                 params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
                 duration_seconds: z.ZodNumber;
+                canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    '@type': z.ZodLiteral<"MediaCanvasFilter">;
+                    canvas_ids: z.ZodArray<z.ZodUUID>;
+                    filters: z.ZodArray<z.ZodObject<{
+                        '@type': z.ZodLiteral<"TranscoderThreeFilter">;
+                        sx: z.ZodOptional<z.ZodNumber>;
+                        sy: z.ZodOptional<z.ZodNumber>;
+                        sWidth: z.ZodNumber;
+                        sHeight: z.ZodNumber;
+                        dx: z.ZodOptional<z.ZodNumber>;
+                        dy: z.ZodOptional<z.ZodNumber>;
+                        dWidth: z.ZodNumber;
+                        dHeight: z.ZodNumber;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>>>;
+                canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    '@type': z.ZodLiteral<"MediaCanvasTranscodeHint">;
+                    canvas_ids: z.ZodArray<z.ZodUUID>;
+                    mime_type: z.ZodString;
+                    codecs: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>>>;
             }, z.core.$strip>>;
         }, z.core.$strip>;
         recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -136,6 +221,27 @@ export declare namespace RecipeTemplateSchema {
                     version: z.ZodNumber;
                     params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
                     duration_seconds: z.ZodNumber;
+                    canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                        '@type': z.ZodLiteral<"MediaCanvasFilter">;
+                        canvas_ids: z.ZodArray<z.ZodUUID>;
+                        filters: z.ZodArray<z.ZodObject<{
+                            '@type': z.ZodLiteral<"TranscoderThreeFilter">;
+                            sx: z.ZodOptional<z.ZodNumber>;
+                            sy: z.ZodOptional<z.ZodNumber>;
+                            sWidth: z.ZodNumber;
+                            sHeight: z.ZodNumber;
+                            dx: z.ZodOptional<z.ZodNumber>;
+                            dy: z.ZodOptional<z.ZodNumber>;
+                            dWidth: z.ZodNumber;
+                            dHeight: z.ZodNumber;
+                        }, z.core.$strip>>;
+                    }, z.core.$strip>>>;
+                    canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                        '@type': z.ZodLiteral<"MediaCanvasTranscodeHint">;
+                        canvas_ids: z.ZodArray<z.ZodUUID>;
+                        mime_type: z.ZodString;
+                        codecs: z.ZodArray<z.ZodString>;
+                    }, z.core.$strip>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>;
             recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
