@@ -88,40 +88,6 @@ export const PlaylistRecordSchema = RecipeSchema.PlaylistSchema.extend({
 });
 export type PlaylistRecord = z.infer<typeof PlaylistRecordSchema>;
 
-export const RecipeInputSchema = RecipeSchema.RecipeBaseSchema.extend({
-	'@type': z.literal('RecipeInput')
-		.describe('Type of the recipe input object'),
-	publish_id: z.uuid()
-		.describe('Publish identifier'),
-	publisher_identity: z.string().min(1).max(256)
-		.describe('Identity of the publishing user'),
-	canvas_viewports: CanvasViewportInputArraySchema,
-}).register(dsbunnyRegistry, {
-	id: 'RecipeInputSchema',
-	description: 'Shared input for all outputs created by one publish',
-});
-export type RecipeInput = z.infer<typeof RecipeInputSchema>;
-
-export const RecipeInputRecordSchema = z.object({
-	'@type': z.literal('RecipeInputRecord')
-		.describe('Type of the recipe input record object'),
-	tenant_id: z.uuid(),
-	publish_id: z.uuid(),
-	publisher_identity: z.string(),
-	canvas_viewports: CanvasViewportRecordArraySchema,
-	playlist_ids: z.array(z.uuid()),
-	asset_ids: z.array(z.uuid()),
-	recipe_data: RecipeSchema.RecipeBaseSchema,
-	create_timestamp: z.iso.datetime(),
-	modify_timestamp: z.iso.datetime(),
-	expiry_timestamp: z.iso.datetime().nullable(),
-	is_expired: z.boolean(),
-}).register(dsbunnyRegistry, {
-	id: 'RecipeInputRecordSchema',
-	description: 'Recipe input record',
-});
-export type RecipeInputRecord = z.infer<typeof RecipeInputRecordSchema>;
-
 export const RecipeOutputDescriptorSchema = z.object({
 	'@type': z.literal('RecipeOutputDescriptor')
 		.describe('Type of the recipe output descriptor object'),
@@ -146,6 +112,44 @@ export const DerivedPlaylistAssignmentSchema = z.object({
 	description: 'A derived playlist assigned to specific recipe outputs',
 });
 export type DerivedPlaylistAssignment = z.infer<typeof DerivedPlaylistAssignmentSchema>;
+
+export const RecipeInputSchema = RecipeSchema.RecipeBaseSchema.extend({
+	'@type': z.literal('RecipeInput')
+		.describe('Type of the recipe input object'),
+	publish_id: z.uuid()
+		.describe('Publish identifier'),
+	publisher_identity: z.string().min(1).max(256)
+		.describe('Identity of the publishing user'),
+	canvas_viewports: CanvasViewportInputArraySchema,
+	derived_playlists: z.array(DerivedPlaylistAssignmentSchema).optional()
+		.describe('Derived playlist replacements for specific schedules and viewports.'),
+}).register(dsbunnyRegistry, {
+	id: 'RecipeInputSchema',
+	description: 'Shared input for all outputs created by one publish',
+});
+export type RecipeInput = z.infer<typeof RecipeInputSchema>;
+
+export const RecipeInputRecordSchema = z.object({
+	'@type': z.literal('RecipeInputRecord')
+		.describe('Type of the recipe input record object'),
+	tenant_id: z.uuid(),
+	publish_id: z.uuid(),
+	publisher_identity: z.string(),
+	canvas_viewports: CanvasViewportRecordArraySchema,
+	derived_playlists: z.array(DerivedPlaylistAssignmentSchema).optional()
+		.describe('Derived playlist replacements for specific schedules and viewports.'),
+	playlist_ids: z.array(z.uuid()),
+	asset_ids: z.array(z.uuid()),
+	recipe_data: RecipeSchema.RecipeBaseSchema,
+	create_timestamp: z.iso.datetime(),
+	modify_timestamp: z.iso.datetime(),
+	expiry_timestamp: z.iso.datetime().nullable(),
+	is_expired: z.boolean(),
+}).register(dsbunnyRegistry, {
+	id: 'RecipeInputRecordSchema',
+	description: 'Recipe input record',
+});
+export type RecipeInputRecord = z.infer<typeof RecipeInputRecordSchema>;
 
 export const RecipeOutputRecordSchema = z.object({
 	'@type': z.literal('RecipeOutputRecord')
@@ -298,15 +302,13 @@ export const GetRecipeInputResponseSchema = z.object({
 });
 export type GetRecipeInputResponse = z.infer<typeof GetRecipeInputResponseSchema>;
 
-export const CreateRecipeBodySchema = z.object({
+export const CreateRecipeBodySchema = z.strictObject({
 	'@type': z.literal('CreateRecipeRequest')
 		.describe('Type of the create recipe request object'),
 	tenant_id: z.uuid()
 		.describe('Tenant ID'),
 	recipe_input: RecipeInputSchema
 		.describe('The common input and baked schedule for this publish.'),
-	derived_playlists: z.array(DerivedPlaylistAssignmentSchema).optional()
-		.describe('Derived playlist replacements for specific schedules and viewports.'),
 	expires: z.iso.datetime().optional()
 		.describe('Optional expiration date of the recipes'),
 }).register(dsbunnyRegistry, {
