@@ -8,7 +8,7 @@ import {
         WebhookResponseSchema,
 } from "@dsbunny/webhook-schema";
 
-export const RecipeDbWebhookClassSchema = z.enum(['playlist']).register(dsbunnyRegistry, {
+export const RecipeDbWebhookClassSchema = z.enum(['playlist', 'publish']).register(dsbunnyRegistry, {
         id: 'RecipeDbWebhookClassSchema',
         description: 'The class of the webhook event related to recipe operations',
 });

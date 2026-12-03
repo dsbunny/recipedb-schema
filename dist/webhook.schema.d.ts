@@ -1,6 +1,7 @@
 import * as z from "zod";
 export declare const RecipeDbWebhookClassSchema: z.ZodEnum<{
     playlist: "playlist";
+    publish: "publish";
 }>;
 export type RecipeDbWebhookClass = z.infer<typeof RecipeDbWebhookClassSchema>;
 export declare const RecipeDbWebhookTypeSchema: z.ZodEnum<{
@@ -15,6 +16,7 @@ export declare const RecipeDbWebhookRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"RecipeDbWebhookRequest">;
     class: z.ZodEnum<{
         playlist: "playlist";
+        publish: "publish";
     }>;
     type: z.ZodEnum<{
         new: "new";
