@@ -404,10 +404,10 @@ export const GetPlaylistSuggestionsRequestSchema = z.object({
 export const GetPlaylistSuggestionsResponseSchema = z.object({
     '@type': z.literal('GetPlaylistSuggestionsResponse').optional()
         .describe('Type of the get playlist suggestions response object'),
-    c: z.tuple([z.string(), z.string().nullable()])
-        .describe('Playlist name auto-complete for given prefix'),
-    s: z.array(z.tuple([z.string(), z.string().nullable()]))
-        .describe('Playlist name suggestions for given input'),
+    c: z.string()
+        .describe('Playlist name or tag auto-complete for given prefix'),
+    s: z.array(z.string())
+        .describe('Playlist name and tag suggestions for given input'),
 }).register(dsbunnyRegistry, {
     id: 'GetPlaylistSuggestionsResponseSchema',
     description: 'Get playlist suggestions response schema',
@@ -517,7 +517,7 @@ export const ListRecipesQuerySchema = z.object({
     description: 'ListRecipesQuery schema',
 });
 export const GetPlaylistSuggestionsQuerySchema = z.object({
-    q: z.string().optional(), c: z.string().optional(), t: z.string().optional(),
+    q: z.string().optional(),
 }).register(dsbunnyRegistry, {
     id: 'GetPlaylistSuggestionsQuerySchema',
     description: 'GetPlaylistSuggestionsQuery schema',

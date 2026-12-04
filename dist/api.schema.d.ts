@@ -5829,8 +5829,8 @@ export declare const GetPlaylistSuggestionsRequestSchema: z.ZodOptional<z.ZodObj
 export type GetPlaylistSuggestionsRequest = z.infer<typeof GetPlaylistSuggestionsRequestSchema>;
 export declare const GetPlaylistSuggestionsResponseSchema: z.ZodObject<{
     '@type': z.ZodOptional<z.ZodLiteral<"GetPlaylistSuggestionsResponse">>;
-    c: z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>;
-    s: z.ZodArray<z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>>;
+    c: z.ZodString;
+    s: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type GetPlaylistSuggestionsResponse = z.infer<typeof GetPlaylistSuggestionsResponseSchema>;
 export declare const GetPlaylistAvailabilityRequestSchema: z.ZodOptional<z.ZodObject<{
@@ -8747,8 +8747,8 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     next_token: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodOptional<z.ZodLiteral<"GetPlaylistSuggestionsResponse">>;
-    c: z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>;
-    s: z.ZodArray<z.ZodTuple<[z.ZodString, z.ZodNullable<z.ZodString>], null>>;
+    c: z.ZodString;
+    s: z.ZodArray<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"GetPlaylistAvailabilityResponse">;
     is_available: z.ZodBoolean;
@@ -8803,8 +8803,6 @@ export declare const ListRecipesQuerySchema: z.ZodObject<{
 export type ListRecipesQuery = z.infer<typeof ListRecipesQuerySchema>;
 export declare const GetPlaylistSuggestionsQuerySchema: z.ZodObject<{
     q: z.ZodOptional<z.ZodString>;
-    c: z.ZodOptional<z.ZodString>;
-    t: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type GetPlaylistSuggestionsQuery = z.infer<typeof GetPlaylistSuggestionsQuerySchema>;
 export declare const GetPlaylistAvailabilityQuerySchema: z.ZodObject<{
