@@ -22,6 +22,8 @@ export const CanvasViewportInputSchema = z.object({
 		.describe('Type of the canvas viewport object'),
 	canvas_id: z.uuid()
 		.describe('Canvas identifier'),
+	canvas_name: z.string()
+		.describe('Name of the canvas at publish time'),
 	viewport_ids: z.array(z.string()).min(1)
 		.refine(viewport_ids => new Set(viewport_ids).size === viewport_ids.length, 'Viewport identifiers must be unique.')
 		.describe('Viewport identifiers for this canvas'),
@@ -43,6 +45,8 @@ export const CanvasViewportInputArraySchema = z.array(CanvasViewportInputSchema)
 export const CanvasViewportRecordSchema = CanvasViewportInputSchema.extend({
 	'@type': z.literal('CanvasViewportRecord')
 		.describe('Type of the canvas viewport record object'),
+	canvas_name: z.string().optional()
+		.describe('Name of the canvas at publish time, if available'),
 	is_active: z.boolean()
 		.describe('Indicates if the canvas viewport is active'),
 	is_latest: z.boolean()
@@ -140,6 +144,8 @@ export const RecipeInputRecordSchema = z.object({
 		.describe('Derived playlist replacements for specific schedules and viewports.'),
 	playlist_ids: z.array(z.uuid()),
 	asset_ids: z.array(z.uuid()),
+	system_tags: z.array(z.string().max(999)).max(999)
+		.describe('System tags captured when the input was published'),
 	recipe_data: RecipeSchema.RecipeBaseSchema,
 	create_timestamp: z.iso.datetime(),
 	modify_timestamp: z.iso.datetime(),
@@ -192,6 +198,7 @@ export const ListRecipeInputsRequestSchema = ListQueryPaginationSchema.extend({
 	viewport_id: z.array(z.string()).optional(),
 	playlist_id: z.array(z.uuid()).optional(),
 	asset_id: z.array(z.uuid()).optional(),
+	tags: z.array(z.string()).optional(),
 	sort_by: z.enum([
 		'publisher_identity',
 		'create_timestamp',
@@ -595,6 +602,7 @@ export const ListRecipeInputsQuerySchema = z.object({
 	viewport_id: z.array(z.string()).optional(),
 	playlist_id: z.array(z.string()).optional(),
 	asset_id: z.array(z.string()).optional(),
+	tags: z.array(z.string()).optional(),
 }).register(dsbunnyRegistry, {
 	id: 'ListRecipeInputsQuerySchema',
 	description: 'ListRecipeInputsQuery schema',

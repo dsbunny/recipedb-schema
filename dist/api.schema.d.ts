@@ -7,18 +7,21 @@ export type RecipeDbPingResponse = z.infer<typeof RecipeDbPingResponseSchema>;
 export declare const CanvasViewportInputSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CanvasViewportInput">;
     canvas_id: z.ZodUUID;
+    canvas_name: z.ZodString;
     viewport_ids: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type CanvasViewportInput = z.infer<typeof CanvasViewportInputSchema>;
 export declare const CanvasViewportInputArraySchema: z.ZodArray<z.ZodObject<{
     '@type': z.ZodLiteral<"CanvasViewportInput">;
     canvas_id: z.ZodUUID;
+    canvas_name: z.ZodString;
     viewport_ids: z.ZodArray<z.ZodString>;
 }, z.core.$strip>>;
 export declare const CanvasViewportRecordSchema: z.ZodObject<{
     canvas_id: z.ZodUUID;
     viewport_ids: z.ZodArray<z.ZodString>;
     '@type': z.ZodLiteral<"CanvasViewportRecord">;
+    canvas_name: z.ZodOptional<z.ZodString>;
     is_active: z.ZodBoolean;
     is_latest: z.ZodBoolean;
 }, z.core.$strip>;
@@ -27,6 +30,7 @@ export declare const CanvasViewportRecordArraySchema: z.ZodArray<z.ZodObject<{
     canvas_id: z.ZodUUID;
     viewport_ids: z.ZodArray<z.ZodString>;
     '@type': z.ZodLiteral<"CanvasViewportRecord">;
+    canvas_name: z.ZodOptional<z.ZodString>;
     is_active: z.ZodBoolean;
     is_latest: z.ZodBoolean;
 }, z.core.$strip>>;
@@ -782,6 +786,7 @@ export declare const RecipeInputSchema: z.ZodObject<{
     canvas_viewports: z.ZodArray<z.ZodObject<{
         '@type': z.ZodLiteral<"CanvasViewportInput">;
         canvas_id: z.ZodUUID;
+        canvas_name: z.ZodString;
         viewport_ids: z.ZodArray<z.ZodString>;
     }, z.core.$strip>>;
     derived_playlists: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -916,6 +921,7 @@ export declare const RecipeInputRecordSchema: z.ZodObject<{
         canvas_id: z.ZodUUID;
         viewport_ids: z.ZodArray<z.ZodString>;
         '@type': z.ZodLiteral<"CanvasViewportRecord">;
+        canvas_name: z.ZodOptional<z.ZodString>;
         is_active: z.ZodBoolean;
         is_latest: z.ZodBoolean;
     }, z.core.$strip>>;
@@ -1042,6 +1048,7 @@ export declare const RecipeInputRecordSchema: z.ZodObject<{
     }, z.core.$strip>>>;
     playlist_ids: z.ZodArray<z.ZodUUID>;
     asset_ids: z.ZodArray<z.ZodUUID>;
+    system_tags: z.ZodArray<z.ZodString>;
     recipe_data: z.ZodObject<{
         "@type": z.ZodLiteral<"RecipeBase">;
         transition: z.ZodObject<{
@@ -1884,6 +1891,7 @@ export declare const ListRecipeInputsRequestSchema: z.ZodObject<{
     viewport_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
     playlist_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
     asset_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
     sort_by: z.ZodOptional<z.ZodEnum<{
         create_timestamp: "create_timestamp";
         modify_timestamp: "modify_timestamp";
@@ -1903,6 +1911,7 @@ export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
             canvas_id: z.ZodUUID;
             viewport_ids: z.ZodArray<z.ZodString>;
             '@type': z.ZodLiteral<"CanvasViewportRecord">;
+            canvas_name: z.ZodOptional<z.ZodString>;
             is_active: z.ZodBoolean;
             is_latest: z.ZodBoolean;
         }, z.core.$strip>>;
@@ -2029,6 +2038,7 @@ export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
         }, z.core.$strip>>>;
         playlist_ids: z.ZodArray<z.ZodUUID>;
         asset_ids: z.ZodArray<z.ZodUUID>;
+        system_tags: z.ZodArray<z.ZodString>;
         recipe_data: z.ZodObject<{
             "@type": z.ZodLiteral<"RecipeBase">;
             transition: z.ZodObject<{
@@ -3353,6 +3363,7 @@ export declare const GetRecipeInputResponseSchema: z.ZodObject<{
             canvas_id: z.ZodUUID;
             viewport_ids: z.ZodArray<z.ZodString>;
             '@type': z.ZodLiteral<"CanvasViewportRecord">;
+            canvas_name: z.ZodOptional<z.ZodString>;
             is_active: z.ZodBoolean;
             is_latest: z.ZodBoolean;
         }, z.core.$strip>>;
@@ -3479,6 +3490,7 @@ export declare const GetRecipeInputResponseSchema: z.ZodObject<{
         }, z.core.$strip>>>;
         playlist_ids: z.ZodArray<z.ZodUUID>;
         asset_ids: z.ZodArray<z.ZodUUID>;
+        system_tags: z.ZodArray<z.ZodString>;
         recipe_data: z.ZodObject<{
             "@type": z.ZodLiteral<"RecipeBase">;
             transition: z.ZodObject<{
@@ -4273,6 +4285,7 @@ export declare const CreateRecipeBodySchema: z.ZodObject<{
         canvas_viewports: z.ZodArray<z.ZodObject<{
             '@type': z.ZodLiteral<"CanvasViewportInput">;
             canvas_id: z.ZodUUID;
+            canvas_name: z.ZodString;
             viewport_ids: z.ZodArray<z.ZodString>;
         }, z.core.$strip>>;
         derived_playlists: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -4798,6 +4811,7 @@ export declare const CreateRecipeRequestSchema: z.ZodObject<{
         canvas_viewports: z.ZodArray<z.ZodObject<{
             '@type': z.ZodLiteral<"CanvasViewportInput">;
             canvas_id: z.ZodUUID;
+            canvas_name: z.ZodString;
             viewport_ids: z.ZodArray<z.ZodString>;
         }, z.core.$strip>>;
         derived_playlists: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -6239,6 +6253,7 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
         canvas_viewports: z.ZodArray<z.ZodObject<{
             '@type': z.ZodLiteral<"CanvasViewportInput">;
             canvas_id: z.ZodUUID;
+            canvas_name: z.ZodString;
             viewport_ids: z.ZodArray<z.ZodString>;
         }, z.core.$strip>>;
         derived_playlists: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -6390,6 +6405,7 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
     viewport_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
     playlist_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
     asset_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
     sort_by: z.ZodOptional<z.ZodEnum<{
         create_timestamp: "create_timestamp";
         modify_timestamp: "modify_timestamp";
@@ -7020,6 +7036,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
             canvas_id: z.ZodUUID;
             viewport_ids: z.ZodArray<z.ZodString>;
             '@type': z.ZodLiteral<"CanvasViewportRecord">;
+            canvas_name: z.ZodOptional<z.ZodString>;
             is_active: z.ZodBoolean;
             is_latest: z.ZodBoolean;
         }, z.core.$strip>>;
@@ -7146,6 +7163,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         }, z.core.$strip>>>;
         playlist_ids: z.ZodArray<z.ZodUUID>;
         asset_ids: z.ZodArray<z.ZodUUID>;
+        system_tags: z.ZodArray<z.ZodString>;
         recipe_data: z.ZodObject<{
             "@type": z.ZodLiteral<"RecipeBase">;
             transition: z.ZodObject<{
@@ -7552,6 +7570,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
             canvas_id: z.ZodUUID;
             viewport_ids: z.ZodArray<z.ZodString>;
             '@type': z.ZodLiteral<"CanvasViewportRecord">;
+            canvas_name: z.ZodOptional<z.ZodString>;
             is_active: z.ZodBoolean;
             is_latest: z.ZodBoolean;
         }, z.core.$strip>>;
@@ -7678,6 +7697,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         }, z.core.$strip>>>;
         playlist_ids: z.ZodArray<z.ZodUUID>;
         asset_ids: z.ZodArray<z.ZodUUID>;
+        system_tags: z.ZodArray<z.ZodString>;
         recipe_data: z.ZodObject<{
             "@type": z.ZodLiteral<"RecipeBase">;
             transition: z.ZodObject<{
@@ -8788,6 +8808,7 @@ export declare const ListRecipeInputsQuerySchema: z.ZodObject<{
     viewport_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
     playlist_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
     asset_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
 }, z.core.$strip>;
 export type ListRecipeInputsQuery = z.infer<typeof ListRecipeInputsQuerySchema>;
 export declare const ListRecipesQuerySchema: z.ZodObject<{
