@@ -5847,6 +5847,16 @@ export declare const GetPlaylistSuggestionsResponseSchema: z.ZodObject<{
     s: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type GetPlaylistSuggestionsResponse = z.infer<typeof GetPlaylistSuggestionsResponseSchema>;
+export declare const GetRecipeInputSuggestionsRequestSchema: z.ZodOptional<z.ZodObject<{
+    '@type': z.ZodLiteral<"GetRecipeInputSuggestionsRequest">;
+}, z.core.$strip>>;
+export type GetRecipeInputSuggestionsRequest = z.infer<typeof GetRecipeInputSuggestionsRequestSchema>;
+export declare const GetRecipeInputSuggestionsResponseSchema: z.ZodObject<{
+    '@type': z.ZodOptional<z.ZodLiteral<"GetRecipeInputSuggestionsResponse">>;
+    c: z.ZodString;
+    s: z.ZodArray<z.ZodString>;
+}, z.core.$strip>;
+export type GetRecipeInputSuggestionsResponse = z.infer<typeof GetRecipeInputSuggestionsResponseSchema>;
 export declare const GetPlaylistAvailabilityRequestSchema: z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"GetPlaylistAvailabilityRequest">;
 }, z.core.$strip>>;
@@ -6554,6 +6564,8 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"ListPlaylistsRequest">;
 }, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"GetPlaylistSuggestionsRequest">;
+}, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
+    '@type': z.ZodLiteral<"GetRecipeInputSuggestionsRequest">;
 }, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"GetPlaylistAvailabilityRequest">;
 }, z.core.$strip>>]>;
@@ -8770,6 +8782,10 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     c: z.ZodString;
     s: z.ZodArray<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
+    '@type': z.ZodOptional<z.ZodLiteral<"GetRecipeInputSuggestionsResponse">>;
+    c: z.ZodString;
+    s: z.ZodArray<z.ZodString>;
+}, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"GetPlaylistAvailabilityResponse">;
     is_available: z.ZodBoolean;
 }, z.core.$strip>, z.ZodObject<{
@@ -8826,6 +8842,10 @@ export declare const GetPlaylistSuggestionsQuerySchema: z.ZodObject<{
     q: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type GetPlaylistSuggestionsQuery = z.infer<typeof GetPlaylistSuggestionsQuerySchema>;
+export declare const GetRecipeInputSuggestionsQuerySchema: z.ZodObject<{
+    q: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export type GetRecipeInputSuggestionsQuery = z.infer<typeof GetRecipeInputSuggestionsQuerySchema>;
 export declare const GetPlaylistAvailabilityQuerySchema: z.ZodObject<{
     name: z.ZodString;
 }, z.core.$strip>;

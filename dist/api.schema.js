@@ -419,6 +419,24 @@ export const GetPlaylistSuggestionsResponseSchema = z.object({
     id: 'GetPlaylistSuggestionsResponseSchema',
     description: 'Get playlist suggestions response schema',
 });
+export const GetRecipeInputSuggestionsRequestSchema = z.object({
+    '@type': z.literal('GetRecipeInputSuggestionsRequest')
+        .describe('Type of the get recipe input suggestions request object'),
+}).optional().register(dsbunnyRegistry, {
+    id: 'GetRecipeInputSuggestionsRequestSchema',
+    description: 'Get recipe input suggestions request schema',
+});
+export const GetRecipeInputSuggestionsResponseSchema = z.object({
+    '@type': z.literal('GetRecipeInputSuggestionsResponse').optional()
+        .describe('Type of the get recipe input suggestions response object'),
+    c: z.string()
+        .describe('Recipe input tag auto-complete for given prefix'),
+    s: z.array(z.string())
+        .describe('Recipe input tag suggestions for given input'),
+}).register(dsbunnyRegistry, {
+    id: 'GetRecipeInputSuggestionsResponseSchema',
+    description: 'Get recipe input suggestions response schema',
+});
 export const GetPlaylistAvailabilityRequestSchema = z.object({
     '@type': z.literal('GetPlaylistAvailabilityRequest')
         .describe('Type of the get playlist availability request object'),
@@ -448,6 +466,7 @@ export const RecipeDbRequestSchema = z.union([
     GetPlaylistRequestSchema,
     ListPlaylistsRequestSchema,
     GetPlaylistSuggestionsRequestSchema,
+    GetRecipeInputSuggestionsRequestSchema,
     GetPlaylistAvailabilityRequestSchema,
 ]).register(dsbunnyRegistry, {
     id: 'RecipeDbRequestSchema',
@@ -464,6 +483,7 @@ export const RecipeDbResponseSchema = z.union([
     GetPlaylistResponseSchema,
     ListPlaylistsResponseSchema,
     GetPlaylistSuggestionsResponseSchema,
+    GetRecipeInputSuggestionsResponseSchema,
     GetPlaylistAvailabilityResponseSchema,
     ErrorResponseSchema,
 ]).register(dsbunnyRegistry, {
@@ -529,6 +549,12 @@ export const GetPlaylistSuggestionsQuerySchema = z.object({
 }).register(dsbunnyRegistry, {
     id: 'GetPlaylistSuggestionsQuerySchema',
     description: 'GetPlaylistSuggestionsQuery schema',
+});
+export const GetRecipeInputSuggestionsQuerySchema = z.object({
+    q: z.string().optional(),
+}).register(dsbunnyRegistry, {
+    id: 'GetRecipeInputSuggestionsQuerySchema',
+    description: 'GetRecipeInputSuggestionsQuery schema',
 });
 export const GetPlaylistAvailabilityQuerySchema = z.object({ name: z.string() }).register(dsbunnyRegistry, {
     id: 'GetPlaylistAvailabilityQuerySchema',
