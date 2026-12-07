@@ -466,7 +466,7 @@ export declare const RecipeInputSchema: z.ZodObject<{
         scheduled_playlist_id: z.ZodUUID;
         priority: z.ZodNumber;
         start: z.ZodISODateTime;
-        timeZone: z.ZodString;
+        time_zone: z.ZodString;
         duration: z.ZodString;
         playlist: z.ZodObject<{
             "@type": z.ZodLiteral<"Playlist">;
@@ -580,7 +580,7 @@ export declare const RecipeInputSchema: z.ZodObject<{
                 }, z.core.$strip>]>>>;
             }, z.core.$strip>]>>;
         }, z.core.$strip>;
-        recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
             "@type": z.ZodLiteral<"RecurrenceRule">;
             frequency: z.ZodEnum<{
                 secondly: "secondly";
@@ -592,7 +592,7 @@ export declare const RecipeInputSchema: z.ZodObject<{
                 yearly: "yearly";
             }>;
             interval: z.ZodOptional<z.ZodNumber>;
-            firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+            first_day_of_week: z.ZodOptional<z.ZodEnum<{
                 mo: "mo";
                 tu: "tu";
                 we: "we";
@@ -601,7 +601,7 @@ export declare const RecipeInputSchema: z.ZodObject<{
                 sa: "sa";
                 su: "su";
             }>>;
-            byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 day: z.ZodEnum<{
                     mo: "mo";
                     tu: "tu";
@@ -611,22 +611,22 @@ export declare const RecipeInputSchema: z.ZodObject<{
                     sa: "sa";
                     su: "su";
                 }>;
-                nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                nth_of_period: z.ZodOptional<z.ZodNumber>;
             }, z.core.$strip>>>;
-            byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-            byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-            byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-            byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-            byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-            byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-            bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-            bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-            timeZone: z.ZodOptional<z.ZodString>;
+            by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+            by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+            by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+            by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+            by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+            by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+            by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+            by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+            time_zone: z.ZodOptional<z.ZodString>;
             times: z.ZodOptional<z.ZodNumber>;
             until: z.ZodOptional<z.ZodISODateTime>;
         }, z.core.$strip>>>;
-        recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-        onceOn: z.ZodOptional<z.ZodObject<{
+        recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+        once_on: z.ZodOptional<z.ZodObject<{
             "@type": z.ZodLiteral<"DOMEvent">;
             type: z.ZodString;
             match: z.ZodObject<{
@@ -634,7 +634,7 @@ export declare const RecipeInputSchema: z.ZodObject<{
                 code: z.ZodString;
             }, z.core.$strip>;
         }, z.core.$strip>>;
-        enableOn: z.ZodOptional<z.ZodObject<{
+        enable_on: z.ZodOptional<z.ZodObject<{
             "@type": z.ZodLiteral<"DOMEvent">;
             type: z.ZodString;
             match: z.ZodObject<{
@@ -642,7 +642,7 @@ export declare const RecipeInputSchema: z.ZodObject<{
                 code: z.ZodString;
             }, z.core.$strip>;
         }, z.core.$strip>>;
-        disableOn: z.ZodOptional<z.ZodObject<{
+        disable_on: z.ZodOptional<z.ZodObject<{
             "@type": z.ZodLiteral<"DOMEvent">;
             type: z.ZodString;
             match: z.ZodObject<{
@@ -768,17 +768,17 @@ export declare const RecipeInputSchema: z.ZodObject<{
         label: z.ZodString;
         cluster_id: z.ZodUUID;
         peers: z.ZodArray<z.ZodUUID>;
-        iceServers: z.ZodArray<z.ZodObject<{
+        ice_servers: z.ZodArray<z.ZodObject<{
             "@type": z.ZodLiteral<"IceServer">;
             urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
             username: z.ZodOptional<z.ZodString>;
             credential: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
-        signalingServers: z.ZodArray<z.ZodObject<{
+        signaling_servers: z.ZodArray<z.ZodObject<{
             "@type": z.ZodLiteral<"SignalingServer">;
             url: z.ZodURL;
         }, z.core.$strip>>;
-        enableLoopback: z.ZodOptional<z.ZodBoolean>;
+        enable_loopback: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strip>>;
     '@type': z.ZodLiteral<"RecipeInput">;
     publish_id: z.ZodUUID;
@@ -1124,7 +1124,7 @@ export declare const RecipeInputRecordSchema: z.ZodObject<{
             scheduled_playlist_id: z.ZodUUID;
             priority: z.ZodNumber;
             start: z.ZodISODateTime;
-            timeZone: z.ZodString;
+            time_zone: z.ZodString;
             duration: z.ZodString;
             playlist: z.ZodObject<{
                 "@type": z.ZodLiteral<"Playlist">;
@@ -1238,7 +1238,7 @@ export declare const RecipeInputRecordSchema: z.ZodObject<{
                     }, z.core.$strip>]>>>;
                 }, z.core.$strip>]>>;
             }, z.core.$strip>;
-            recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"RecurrenceRule">;
                 frequency: z.ZodEnum<{
                     secondly: "secondly";
@@ -1250,7 +1250,7 @@ export declare const RecipeInputRecordSchema: z.ZodObject<{
                     yearly: "yearly";
                 }>;
                 interval: z.ZodOptional<z.ZodNumber>;
-                firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                first_day_of_week: z.ZodOptional<z.ZodEnum<{
                     mo: "mo";
                     tu: "tu";
                     we: "we";
@@ -1259,7 +1259,7 @@ export declare const RecipeInputRecordSchema: z.ZodObject<{
                     sa: "sa";
                     su: "su";
                 }>>;
-                byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     day: z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
@@ -1269,22 +1269,22 @@ export declare const RecipeInputRecordSchema: z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>;
-                    nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                    nth_of_period: z.ZodOptional<z.ZodNumber>;
                 }, z.core.$strip>>>;
-                byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                timeZone: z.ZodOptional<z.ZodString>;
+                by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                time_zone: z.ZodOptional<z.ZodString>;
                 times: z.ZodOptional<z.ZodNumber>;
                 until: z.ZodOptional<z.ZodISODateTime>;
             }, z.core.$strip>>>;
-            recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-            onceOn: z.ZodOptional<z.ZodObject<{
+            recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+            once_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -1292,7 +1292,7 @@ export declare const RecipeInputRecordSchema: z.ZodObject<{
                     code: z.ZodString;
                 }, z.core.$strip>;
             }, z.core.$strip>>;
-            enableOn: z.ZodOptional<z.ZodObject<{
+            enable_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -1300,7 +1300,7 @@ export declare const RecipeInputRecordSchema: z.ZodObject<{
                     code: z.ZodString;
                 }, z.core.$strip>;
             }, z.core.$strip>>;
-            disableOn: z.ZodOptional<z.ZodObject<{
+            disable_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -1426,17 +1426,17 @@ export declare const RecipeInputRecordSchema: z.ZodObject<{
             label: z.ZodString;
             cluster_id: z.ZodUUID;
             peers: z.ZodArray<z.ZodUUID>;
-            iceServers: z.ZodArray<z.ZodObject<{
+            ice_servers: z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"IceServer">;
                 urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                 username: z.ZodOptional<z.ZodString>;
                 credential: z.ZodOptional<z.ZodString>;
             }, z.core.$strip>>;
-            signalingServers: z.ZodArray<z.ZodObject<{
+            signaling_servers: z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"SignalingServer">;
                 url: z.ZodURL;
             }, z.core.$strip>>;
-            enableLoopback: z.ZodOptional<z.ZodBoolean>;
+            enable_loopback: z.ZodOptional<z.ZodBoolean>;
         }, z.core.$strip>>;
     }, z.core.$strip>;
     create_timestamp: z.ZodISODateTime;
@@ -1524,7 +1524,7 @@ export declare const RecipeOutputRecordSchema: z.ZodObject<{
             scheduled_playlist_id: z.ZodUUID;
             priority: z.ZodNumber;
             start: z.ZodISODateTime;
-            timeZone: z.ZodString;
+            time_zone: z.ZodString;
             duration: z.ZodString;
             playlist: z.ZodObject<{
                 "@type": z.ZodLiteral<"Playlist">;
@@ -1638,7 +1638,7 @@ export declare const RecipeOutputRecordSchema: z.ZodObject<{
                     }, z.core.$strip>]>>>;
                 }, z.core.$strip>]>>;
             }, z.core.$strip>;
-            recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"RecurrenceRule">;
                 frequency: z.ZodEnum<{
                     secondly: "secondly";
@@ -1650,7 +1650,7 @@ export declare const RecipeOutputRecordSchema: z.ZodObject<{
                     yearly: "yearly";
                 }>;
                 interval: z.ZodOptional<z.ZodNumber>;
-                firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                first_day_of_week: z.ZodOptional<z.ZodEnum<{
                     mo: "mo";
                     tu: "tu";
                     we: "we";
@@ -1659,7 +1659,7 @@ export declare const RecipeOutputRecordSchema: z.ZodObject<{
                     sa: "sa";
                     su: "su";
                 }>>;
-                byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     day: z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
@@ -1669,22 +1669,22 @@ export declare const RecipeOutputRecordSchema: z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>;
-                    nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                    nth_of_period: z.ZodOptional<z.ZodNumber>;
                 }, z.core.$strip>>>;
-                byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                timeZone: z.ZodOptional<z.ZodString>;
+                by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                time_zone: z.ZodOptional<z.ZodString>;
                 times: z.ZodOptional<z.ZodNumber>;
                 until: z.ZodOptional<z.ZodISODateTime>;
             }, z.core.$strip>>>;
-            recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-            onceOn: z.ZodOptional<z.ZodObject<{
+            recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+            once_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -1692,7 +1692,7 @@ export declare const RecipeOutputRecordSchema: z.ZodObject<{
                     code: z.ZodString;
                 }, z.core.$strip>;
             }, z.core.$strip>>;
-            enableOn: z.ZodOptional<z.ZodObject<{
+            enable_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -1700,7 +1700,7 @@ export declare const RecipeOutputRecordSchema: z.ZodObject<{
                     code: z.ZodString;
                 }, z.core.$strip>;
             }, z.core.$strip>>;
-            disableOn: z.ZodOptional<z.ZodObject<{
+            disable_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -1826,17 +1826,17 @@ export declare const RecipeOutputRecordSchema: z.ZodObject<{
             label: z.ZodString;
             cluster_id: z.ZodUUID;
             peers: z.ZodArray<z.ZodUUID>;
-            iceServers: z.ZodArray<z.ZodObject<{
+            ice_servers: z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"IceServer">;
                 urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                 username: z.ZodOptional<z.ZodString>;
                 credential: z.ZodOptional<z.ZodString>;
             }, z.core.$strip>>;
-            signalingServers: z.ZodArray<z.ZodObject<{
+            signaling_servers: z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"SignalingServer">;
                 url: z.ZodURL;
             }, z.core.$strip>>;
-            enableLoopback: z.ZodOptional<z.ZodBoolean>;
+            enable_loopback: z.ZodOptional<z.ZodBoolean>;
         }, z.core.$strip>>;
         recipe_id: z.ZodUUID;
         publish_id: z.ZodUUID;
@@ -2114,7 +2114,7 @@ export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
                 scheduled_playlist_id: z.ZodUUID;
                 priority: z.ZodNumber;
                 start: z.ZodISODateTime;
-                timeZone: z.ZodString;
+                time_zone: z.ZodString;
                 duration: z.ZodString;
                 playlist: z.ZodObject<{
                     "@type": z.ZodLiteral<"Playlist">;
@@ -2228,7 +2228,7 @@ export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
                         }, z.core.$strip>]>>>;
                     }, z.core.$strip>]>>;
                 }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"RecurrenceRule">;
                     frequency: z.ZodEnum<{
                         secondly: "secondly";
@@ -2240,7 +2240,7 @@ export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
                         yearly: "yearly";
                     }>;
                     interval: z.ZodOptional<z.ZodNumber>;
-                    firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                    first_day_of_week: z.ZodOptional<z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
                         we: "we";
@@ -2249,7 +2249,7 @@ export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         day: z.ZodEnum<{
                             mo: "mo";
                             tu: "tu";
@@ -2259,22 +2259,22 @@ export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
                             sa: "sa";
                             su: "su";
                         }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                        nth_of_period: z.ZodOptional<z.ZodNumber>;
                     }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    timeZone: z.ZodOptional<z.ZodString>;
+                    by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    time_zone: z.ZodOptional<z.ZodString>;
                     times: z.ZodOptional<z.ZodNumber>;
                     until: z.ZodOptional<z.ZodISODateTime>;
                 }, z.core.$strip>>>;
-                recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-                onceOn: z.ZodOptional<z.ZodObject<{
+                recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+                once_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -2282,7 +2282,7 @@ export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                enableOn: z.ZodOptional<z.ZodObject<{
+                enable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -2290,7 +2290,7 @@ export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                disableOn: z.ZodOptional<z.ZodObject<{
+                disable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -2416,17 +2416,17 @@ export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
                 label: z.ZodString;
                 cluster_id: z.ZodUUID;
                 peers: z.ZodArray<z.ZodUUID>;
-                iceServers: z.ZodArray<z.ZodObject<{
+                ice_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"IceServer">;
                     urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                     username: z.ZodOptional<z.ZodString>;
                     credential: z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>>;
-                signalingServers: z.ZodArray<z.ZodObject<{
+                signaling_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"SignalingServer">;
                     url: z.ZodURL;
                 }, z.core.$strip>>;
-                enableLoopback: z.ZodOptional<z.ZodBoolean>;
+                enable_loopback: z.ZodOptional<z.ZodBoolean>;
             }, z.core.$strip>>;
         }, z.core.$strip>;
         create_timestamp: z.ZodISODateTime;
@@ -2543,7 +2543,7 @@ export declare const ListRecipesResponseSchema: z.ZodObject<{
                 scheduled_playlist_id: z.ZodUUID;
                 priority: z.ZodNumber;
                 start: z.ZodISODateTime;
-                timeZone: z.ZodString;
+                time_zone: z.ZodString;
                 duration: z.ZodString;
                 playlist: z.ZodObject<{
                     "@type": z.ZodLiteral<"Playlist">;
@@ -2657,7 +2657,7 @@ export declare const ListRecipesResponseSchema: z.ZodObject<{
                         }, z.core.$strip>]>>>;
                     }, z.core.$strip>]>>;
                 }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"RecurrenceRule">;
                     frequency: z.ZodEnum<{
                         secondly: "secondly";
@@ -2669,7 +2669,7 @@ export declare const ListRecipesResponseSchema: z.ZodObject<{
                         yearly: "yearly";
                     }>;
                     interval: z.ZodOptional<z.ZodNumber>;
-                    firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                    first_day_of_week: z.ZodOptional<z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
                         we: "we";
@@ -2678,7 +2678,7 @@ export declare const ListRecipesResponseSchema: z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         day: z.ZodEnum<{
                             mo: "mo";
                             tu: "tu";
@@ -2688,22 +2688,22 @@ export declare const ListRecipesResponseSchema: z.ZodObject<{
                             sa: "sa";
                             su: "su";
                         }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                        nth_of_period: z.ZodOptional<z.ZodNumber>;
                     }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    timeZone: z.ZodOptional<z.ZodString>;
+                    by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    time_zone: z.ZodOptional<z.ZodString>;
                     times: z.ZodOptional<z.ZodNumber>;
                     until: z.ZodOptional<z.ZodISODateTime>;
                 }, z.core.$strip>>>;
-                recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-                onceOn: z.ZodOptional<z.ZodObject<{
+                recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+                once_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -2711,7 +2711,7 @@ export declare const ListRecipesResponseSchema: z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                enableOn: z.ZodOptional<z.ZodObject<{
+                enable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -2719,7 +2719,7 @@ export declare const ListRecipesResponseSchema: z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                disableOn: z.ZodOptional<z.ZodObject<{
+                disable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -2845,17 +2845,17 @@ export declare const ListRecipesResponseSchema: z.ZodObject<{
                 label: z.ZodString;
                 cluster_id: z.ZodUUID;
                 peers: z.ZodArray<z.ZodUUID>;
-                iceServers: z.ZodArray<z.ZodObject<{
+                ice_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"IceServer">;
                     urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                     username: z.ZodOptional<z.ZodString>;
                     credential: z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>>;
-                signalingServers: z.ZodArray<z.ZodObject<{
+                signaling_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"SignalingServer">;
                     url: z.ZodURL;
                 }, z.core.$strip>>;
-                enableLoopback: z.ZodOptional<z.ZodBoolean>;
+                enable_loopback: z.ZodOptional<z.ZodBoolean>;
             }, z.core.$strip>>;
             recipe_id: z.ZodUUID;
             publish_id: z.ZodUUID;
@@ -2977,7 +2977,7 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                 scheduled_playlist_id: z.ZodUUID;
                 priority: z.ZodNumber;
                 start: z.ZodISODateTime;
-                timeZone: z.ZodString;
+                time_zone: z.ZodString;
                 duration: z.ZodString;
                 playlist: z.ZodObject<{
                     "@type": z.ZodLiteral<"Playlist">;
@@ -3091,7 +3091,7 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                         }, z.core.$strip>]>>>;
                     }, z.core.$strip>]>>;
                 }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"RecurrenceRule">;
                     frequency: z.ZodEnum<{
                         secondly: "secondly";
@@ -3103,7 +3103,7 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                         yearly: "yearly";
                     }>;
                     interval: z.ZodOptional<z.ZodNumber>;
-                    firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                    first_day_of_week: z.ZodOptional<z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
                         we: "we";
@@ -3112,7 +3112,7 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         day: z.ZodEnum<{
                             mo: "mo";
                             tu: "tu";
@@ -3122,22 +3122,22 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                             sa: "sa";
                             su: "su";
                         }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                        nth_of_period: z.ZodOptional<z.ZodNumber>;
                     }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    timeZone: z.ZodOptional<z.ZodString>;
+                    by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    time_zone: z.ZodOptional<z.ZodString>;
                     times: z.ZodOptional<z.ZodNumber>;
                     until: z.ZodOptional<z.ZodISODateTime>;
                 }, z.core.$strip>>>;
-                recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-                onceOn: z.ZodOptional<z.ZodObject<{
+                recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+                once_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -3145,7 +3145,7 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                enableOn: z.ZodOptional<z.ZodObject<{
+                enable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -3153,7 +3153,7 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                disableOn: z.ZodOptional<z.ZodObject<{
+                disable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -3279,17 +3279,17 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                 label: z.ZodString;
                 cluster_id: z.ZodUUID;
                 peers: z.ZodArray<z.ZodUUID>;
-                iceServers: z.ZodArray<z.ZodObject<{
+                ice_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"IceServer">;
                     urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                     username: z.ZodOptional<z.ZodString>;
                     credential: z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>>;
-                signalingServers: z.ZodArray<z.ZodObject<{
+                signaling_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"SignalingServer">;
                     url: z.ZodURL;
                 }, z.core.$strip>>;
-                enableLoopback: z.ZodOptional<z.ZodBoolean>;
+                enable_loopback: z.ZodOptional<z.ZodBoolean>;
             }, z.core.$strip>>;
             recipe_id: z.ZodUUID;
             publish_id: z.ZodUUID;
@@ -3566,7 +3566,7 @@ export declare const GetRecipeInputResponseSchema: z.ZodObject<{
                 scheduled_playlist_id: z.ZodUUID;
                 priority: z.ZodNumber;
                 start: z.ZodISODateTime;
-                timeZone: z.ZodString;
+                time_zone: z.ZodString;
                 duration: z.ZodString;
                 playlist: z.ZodObject<{
                     "@type": z.ZodLiteral<"Playlist">;
@@ -3680,7 +3680,7 @@ export declare const GetRecipeInputResponseSchema: z.ZodObject<{
                         }, z.core.$strip>]>>>;
                     }, z.core.$strip>]>>;
                 }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"RecurrenceRule">;
                     frequency: z.ZodEnum<{
                         secondly: "secondly";
@@ -3692,7 +3692,7 @@ export declare const GetRecipeInputResponseSchema: z.ZodObject<{
                         yearly: "yearly";
                     }>;
                     interval: z.ZodOptional<z.ZodNumber>;
-                    firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                    first_day_of_week: z.ZodOptional<z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
                         we: "we";
@@ -3701,7 +3701,7 @@ export declare const GetRecipeInputResponseSchema: z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         day: z.ZodEnum<{
                             mo: "mo";
                             tu: "tu";
@@ -3711,22 +3711,22 @@ export declare const GetRecipeInputResponseSchema: z.ZodObject<{
                             sa: "sa";
                             su: "su";
                         }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                        nth_of_period: z.ZodOptional<z.ZodNumber>;
                     }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    timeZone: z.ZodOptional<z.ZodString>;
+                    by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    time_zone: z.ZodOptional<z.ZodString>;
                     times: z.ZodOptional<z.ZodNumber>;
                     until: z.ZodOptional<z.ZodISODateTime>;
                 }, z.core.$strip>>>;
-                recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-                onceOn: z.ZodOptional<z.ZodObject<{
+                recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+                once_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -3734,7 +3734,7 @@ export declare const GetRecipeInputResponseSchema: z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                enableOn: z.ZodOptional<z.ZodObject<{
+                enable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -3742,7 +3742,7 @@ export declare const GetRecipeInputResponseSchema: z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                disableOn: z.ZodOptional<z.ZodObject<{
+                disable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -3868,17 +3868,17 @@ export declare const GetRecipeInputResponseSchema: z.ZodObject<{
                 label: z.ZodString;
                 cluster_id: z.ZodUUID;
                 peers: z.ZodArray<z.ZodUUID>;
-                iceServers: z.ZodArray<z.ZodObject<{
+                ice_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"IceServer">;
                     urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                     username: z.ZodOptional<z.ZodString>;
                     credential: z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>>;
-                signalingServers: z.ZodArray<z.ZodObject<{
+                signaling_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"SignalingServer">;
                     url: z.ZodURL;
                 }, z.core.$strip>>;
-                enableLoopback: z.ZodOptional<z.ZodBoolean>;
+                enable_loopback: z.ZodOptional<z.ZodBoolean>;
             }, z.core.$strip>>;
         }, z.core.$strip>;
         create_timestamp: z.ZodISODateTime;
@@ -3965,7 +3965,7 @@ export declare const CreateRecipeBodySchema: z.ZodObject<{
             scheduled_playlist_id: z.ZodUUID;
             priority: z.ZodNumber;
             start: z.ZodISODateTime;
-            timeZone: z.ZodString;
+            time_zone: z.ZodString;
             duration: z.ZodString;
             playlist: z.ZodObject<{
                 "@type": z.ZodLiteral<"Playlist">;
@@ -4079,7 +4079,7 @@ export declare const CreateRecipeBodySchema: z.ZodObject<{
                     }, z.core.$strip>]>>>;
                 }, z.core.$strip>]>>;
             }, z.core.$strip>;
-            recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"RecurrenceRule">;
                 frequency: z.ZodEnum<{
                     secondly: "secondly";
@@ -4091,7 +4091,7 @@ export declare const CreateRecipeBodySchema: z.ZodObject<{
                     yearly: "yearly";
                 }>;
                 interval: z.ZodOptional<z.ZodNumber>;
-                firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                first_day_of_week: z.ZodOptional<z.ZodEnum<{
                     mo: "mo";
                     tu: "tu";
                     we: "we";
@@ -4100,7 +4100,7 @@ export declare const CreateRecipeBodySchema: z.ZodObject<{
                     sa: "sa";
                     su: "su";
                 }>>;
-                byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     day: z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
@@ -4110,22 +4110,22 @@ export declare const CreateRecipeBodySchema: z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>;
-                    nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                    nth_of_period: z.ZodOptional<z.ZodNumber>;
                 }, z.core.$strip>>>;
-                byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                timeZone: z.ZodOptional<z.ZodString>;
+                by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                time_zone: z.ZodOptional<z.ZodString>;
                 times: z.ZodOptional<z.ZodNumber>;
                 until: z.ZodOptional<z.ZodISODateTime>;
             }, z.core.$strip>>>;
-            recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-            onceOn: z.ZodOptional<z.ZodObject<{
+            recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+            once_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -4133,7 +4133,7 @@ export declare const CreateRecipeBodySchema: z.ZodObject<{
                     code: z.ZodString;
                 }, z.core.$strip>;
             }, z.core.$strip>>;
-            enableOn: z.ZodOptional<z.ZodObject<{
+            enable_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -4141,7 +4141,7 @@ export declare const CreateRecipeBodySchema: z.ZodObject<{
                     code: z.ZodString;
                 }, z.core.$strip>;
             }, z.core.$strip>>;
-            disableOn: z.ZodOptional<z.ZodObject<{
+            disable_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -4267,17 +4267,17 @@ export declare const CreateRecipeBodySchema: z.ZodObject<{
             label: z.ZodString;
             cluster_id: z.ZodUUID;
             peers: z.ZodArray<z.ZodUUID>;
-            iceServers: z.ZodArray<z.ZodObject<{
+            ice_servers: z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"IceServer">;
                 urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                 username: z.ZodOptional<z.ZodString>;
                 credential: z.ZodOptional<z.ZodString>;
             }, z.core.$strip>>;
-            signalingServers: z.ZodArray<z.ZodObject<{
+            signaling_servers: z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"SignalingServer">;
                 url: z.ZodURL;
             }, z.core.$strip>>;
-            enableLoopback: z.ZodOptional<z.ZodBoolean>;
+            enable_loopback: z.ZodOptional<z.ZodBoolean>;
         }, z.core.$strip>>;
         '@type': z.ZodLiteral<"RecipeInput">;
         publish_id: z.ZodUUID;
@@ -4413,533 +4413,6 @@ export declare const CreateRecipeBodySchema: z.ZodObject<{
     expires: z.ZodOptional<z.ZodISODateTime>;
 }, z.core.$strict>;
 export type CreateRecipeBody = z.infer<typeof CreateRecipeBodySchema>;
-/** @deprecated Use CreateRecipeBodySchema. */
-export declare const CreateRecipeRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateRecipeRequest">;
-    tenant_id: z.ZodUUID;
-    recipe_input: z.ZodObject<{
-        transition: z.ZodObject<{
-            "@type": z.ZodLiteral<"Transition">;
-            asset_id: z.ZodUUID;
-            version: z.ZodNumber;
-            name: z.ZodString;
-            href: z.ZodURL;
-            expires: z.ZodOptional<z.ZodISODateTime>;
-            size: z.ZodNumber;
-            hash: z.ZodObject<{
-                "@type": z.ZodLiteral<"HashValue">;
-                method: z.ZodLiteral<"SHA256">;
-                hex: z.ZodString;
-            }, z.core.$strip>;
-            md5: z.ZodString;
-            integrity: z.ZodString;
-            duration: z.ZodNumber;
-            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-            sources: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
-                "@type": z.ZodLiteral<"HTMLImageElement">;
-                hash: z.ZodObject<{
-                    "@type": z.ZodLiteral<"HashValue">;
-                    method: z.ZodLiteral<"SHA256">;
-                    hex: z.ZodString;
-                }, z.core.$strip>;
-                asset_id: z.ZodUUID;
-                derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                version: z.ZodNumber;
-                name: z.ZodString;
-                href: z.ZodURL;
-                expires: z.ZodOptional<z.ZodISODateTime>;
-                size: z.ZodNumber;
-                md5: z.ZodString;
-                integrity: z.ZodString;
-                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-            }, z.core.$strip>, z.ZodObject<{
-                "@type": z.ZodLiteral<"HTMLVideoElement">;
-                hash: z.ZodObject<{
-                    "@type": z.ZodLiteral<"HashValue">;
-                    method: z.ZodLiteral<"SHA256">;
-                    hex: z.ZodString;
-                }, z.core.$strip>;
-                asset_id: z.ZodUUID;
-                derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                version: z.ZodNumber;
-                name: z.ZodString;
-                href: z.ZodURL;
-                expires: z.ZodOptional<z.ZodISODateTime>;
-                size: z.ZodNumber;
-                md5: z.ZodString;
-                integrity: z.ZodString;
-                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-            }, z.core.$strip>, z.ZodObject<{
-                "@type": z.ZodLiteral<"HTMLScriptElement">;
-                asset_id: z.ZodUUID;
-                version: z.ZodNumber;
-                name: z.ZodString;
-                href: z.ZodURL;
-                expires: z.ZodOptional<z.ZodISODateTime>;
-                size: z.ZodNumber;
-                hash: z.ZodObject<{
-                    "@type": z.ZodLiteral<"HashValue">;
-                    method: z.ZodLiteral<"SHA256">;
-                    hex: z.ZodString;
-                }, z.core.$strip>;
-                md5: z.ZodString;
-                integrity: z.ZodString;
-            }, z.core.$strip>]>>>;
-        }, z.core.$strip>;
-        scheduled_playlists: z.ZodArray<z.ZodObject<{
-            "@type": z.ZodLiteral<"ScheduledPlaylist">;
-            scheduled_playlist_id: z.ZodUUID;
-            priority: z.ZodNumber;
-            start: z.ZodISODateTime;
-            timeZone: z.ZodString;
-            duration: z.ZodString;
-            playlist: z.ZodObject<{
-                "@type": z.ZodLiteral<"Playlist">;
-                playlist_id: z.ZodUUID;
-                name: z.ZodString;
-                tags: z.ZodArray<z.ZodString>;
-                is_derived: z.ZodDefault<z.ZodBoolean>;
-                entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
-                    "@type": z.ZodLiteral<"HTMLImageElement">;
-                    asset_id: z.ZodUUID;
-                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                    version: z.ZodNumber;
-                    name: z.ZodString;
-                    href: z.ZodURL;
-                    expires: z.ZodOptional<z.ZodISODateTime>;
-                    size: z.ZodNumber;
-                    hash: z.ZodObject<{
-                        "@type": z.ZodLiteral<"HashValue">;
-                        method: z.ZodLiteral<"SHA256">;
-                        hex: z.ZodString;
-                    }, z.core.$strip>;
-                    md5: z.ZodString;
-                    integrity: z.ZodString;
-                    duration: z.ZodNumber;
-                    params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                }, z.core.$strip>, z.ZodObject<{
-                    "@type": z.ZodLiteral<"HTMLVideoElement">;
-                    asset_id: z.ZodUUID;
-                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                    version: z.ZodNumber;
-                    name: z.ZodString;
-                    href: z.ZodURL;
-                    expires: z.ZodOptional<z.ZodISODateTime>;
-                    size: z.ZodNumber;
-                    hash: z.ZodObject<{
-                        "@type": z.ZodLiteral<"HashValue">;
-                        method: z.ZodLiteral<"SHA256">;
-                        hex: z.ZodString;
-                    }, z.core.$strip>;
-                    md5: z.ZodString;
-                    integrity: z.ZodString;
-                    duration: z.ZodNumber;
-                    params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                }, z.core.$strip>, z.ZodObject<{
-                    "@type": z.ZodLiteral<"CustomElement">;
-                    asset_id: z.ZodUUID;
-                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                    version: z.ZodNumber;
-                    name: z.ZodString;
-                    href: z.ZodURL;
-                    expires: z.ZodOptional<z.ZodISODateTime>;
-                    size: z.ZodNumber;
-                    hash: z.ZodObject<{
-                        "@type": z.ZodLiteral<"HashValue">;
-                        method: z.ZodLiteral<"SHA256">;
-                        hex: z.ZodString;
-                    }, z.core.$strip>;
-                    md5: z.ZodString;
-                    integrity: z.ZodString;
-                    duration: z.ZodNumber;
-                    params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                    sources: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
-                        "@type": z.ZodLiteral<"HTMLImageElement">;
-                        hash: z.ZodObject<{
-                            "@type": z.ZodLiteral<"HashValue">;
-                            method: z.ZodLiteral<"SHA256">;
-                            hex: z.ZodString;
-                        }, z.core.$strip>;
-                        asset_id: z.ZodUUID;
-                        derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                        version: z.ZodNumber;
-                        name: z.ZodString;
-                        href: z.ZodURL;
-                        expires: z.ZodOptional<z.ZodISODateTime>;
-                        size: z.ZodNumber;
-                        md5: z.ZodString;
-                        integrity: z.ZodString;
-                        params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                    }, z.core.$strip>, z.ZodObject<{
-                        "@type": z.ZodLiteral<"HTMLVideoElement">;
-                        hash: z.ZodObject<{
-                            "@type": z.ZodLiteral<"HashValue">;
-                            method: z.ZodLiteral<"SHA256">;
-                            hex: z.ZodString;
-                        }, z.core.$strip>;
-                        asset_id: z.ZodUUID;
-                        derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                        version: z.ZodNumber;
-                        name: z.ZodString;
-                        href: z.ZodURL;
-                        expires: z.ZodOptional<z.ZodISODateTime>;
-                        size: z.ZodNumber;
-                        md5: z.ZodString;
-                        integrity: z.ZodString;
-                        params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                    }, z.core.$strip>, z.ZodObject<{
-                        "@type": z.ZodLiteral<"HTMLScriptElement">;
-                        asset_id: z.ZodUUID;
-                        version: z.ZodNumber;
-                        name: z.ZodString;
-                        href: z.ZodURL;
-                        expires: z.ZodOptional<z.ZodISODateTime>;
-                        size: z.ZodNumber;
-                        hash: z.ZodObject<{
-                            "@type": z.ZodLiteral<"HashValue">;
-                            method: z.ZodLiteral<"SHA256">;
-                            hex: z.ZodString;
-                        }, z.core.$strip>;
-                        md5: z.ZodString;
-                        integrity: z.ZodString;
-                    }, z.core.$strip>]>>>;
-                }, z.core.$strip>]>>;
-            }, z.core.$strip>;
-            recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                "@type": z.ZodLiteral<"RecurrenceRule">;
-                frequency: z.ZodEnum<{
-                    secondly: "secondly";
-                    minutely: "minutely";
-                    hourly: "hourly";
-                    daily: "daily";
-                    weekly: "weekly";
-                    monthly: "monthly";
-                    yearly: "yearly";
-                }>;
-                interval: z.ZodOptional<z.ZodNumber>;
-                firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
-                    mo: "mo";
-                    tu: "tu";
-                    we: "we";
-                    th: "th";
-                    fr: "fr";
-                    sa: "sa";
-                    su: "su";
-                }>>;
-                byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                    day: z.ZodEnum<{
-                        mo: "mo";
-                        tu: "tu";
-                        we: "we";
-                        th: "th";
-                        fr: "fr";
-                        sa: "sa";
-                        su: "su";
-                    }>;
-                    nthOfPeriod: z.ZodOptional<z.ZodNumber>;
-                }, z.core.$strip>>>;
-                byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                timeZone: z.ZodOptional<z.ZodString>;
-                times: z.ZodOptional<z.ZodNumber>;
-                until: z.ZodOptional<z.ZodISODateTime>;
-            }, z.core.$strip>>>;
-            recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-            onceOn: z.ZodOptional<z.ZodObject<{
-                "@type": z.ZodLiteral<"DOMEvent">;
-                type: z.ZodString;
-                match: z.ZodObject<{
-                    "@type": z.ZodLiteral<"MatchPattern">;
-                    code: z.ZodString;
-                }, z.core.$strip>;
-            }, z.core.$strip>>;
-            enableOn: z.ZodOptional<z.ZodObject<{
-                "@type": z.ZodLiteral<"DOMEvent">;
-                type: z.ZodString;
-                match: z.ZodObject<{
-                    "@type": z.ZodLiteral<"MatchPattern">;
-                    code: z.ZodString;
-                }, z.core.$strip>;
-            }, z.core.$strip>>;
-            disableOn: z.ZodOptional<z.ZodObject<{
-                "@type": z.ZodLiteral<"DOMEvent">;
-                type: z.ZodString;
-                match: z.ZodObject<{
-                    "@type": z.ZodLiteral<"MatchPattern">;
-                    code: z.ZodString;
-                }, z.core.$strip>;
-            }, z.core.$strip>>;
-        }, z.core.$strip>>;
-        $defs: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodObject<{
-            "@type": z.ZodLiteral<"Playlist">;
-            playlist_id: z.ZodUUID;
-            name: z.ZodString;
-            tags: z.ZodArray<z.ZodString>;
-            is_derived: z.ZodDefault<z.ZodBoolean>;
-            entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
-                "@type": z.ZodLiteral<"HTMLImageElement">;
-                asset_id: z.ZodUUID;
-                derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                version: z.ZodNumber;
-                name: z.ZodString;
-                href: z.ZodURL;
-                expires: z.ZodOptional<z.ZodISODateTime>;
-                size: z.ZodNumber;
-                hash: z.ZodObject<{
-                    "@type": z.ZodLiteral<"HashValue">;
-                    method: z.ZodLiteral<"SHA256">;
-                    hex: z.ZodString;
-                }, z.core.$strip>;
-                md5: z.ZodString;
-                integrity: z.ZodString;
-                duration: z.ZodNumber;
-                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-            }, z.core.$strip>, z.ZodObject<{
-                "@type": z.ZodLiteral<"HTMLVideoElement">;
-                asset_id: z.ZodUUID;
-                derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                version: z.ZodNumber;
-                name: z.ZodString;
-                href: z.ZodURL;
-                expires: z.ZodOptional<z.ZodISODateTime>;
-                size: z.ZodNumber;
-                hash: z.ZodObject<{
-                    "@type": z.ZodLiteral<"HashValue">;
-                    method: z.ZodLiteral<"SHA256">;
-                    hex: z.ZodString;
-                }, z.core.$strip>;
-                md5: z.ZodString;
-                integrity: z.ZodString;
-                duration: z.ZodNumber;
-                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-            }, z.core.$strip>, z.ZodObject<{
-                "@type": z.ZodLiteral<"CustomElement">;
-                asset_id: z.ZodUUID;
-                derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                version: z.ZodNumber;
-                name: z.ZodString;
-                href: z.ZodURL;
-                expires: z.ZodOptional<z.ZodISODateTime>;
-                size: z.ZodNumber;
-                hash: z.ZodObject<{
-                    "@type": z.ZodLiteral<"HashValue">;
-                    method: z.ZodLiteral<"SHA256">;
-                    hex: z.ZodString;
-                }, z.core.$strip>;
-                md5: z.ZodString;
-                integrity: z.ZodString;
-                duration: z.ZodNumber;
-                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                sources: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
-                    "@type": z.ZodLiteral<"HTMLImageElement">;
-                    hash: z.ZodObject<{
-                        "@type": z.ZodLiteral<"HashValue">;
-                        method: z.ZodLiteral<"SHA256">;
-                        hex: z.ZodString;
-                    }, z.core.$strip>;
-                    asset_id: z.ZodUUID;
-                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                    version: z.ZodNumber;
-                    name: z.ZodString;
-                    href: z.ZodURL;
-                    expires: z.ZodOptional<z.ZodISODateTime>;
-                    size: z.ZodNumber;
-                    md5: z.ZodString;
-                    integrity: z.ZodString;
-                    params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                }, z.core.$strip>, z.ZodObject<{
-                    "@type": z.ZodLiteral<"HTMLVideoElement">;
-                    hash: z.ZodObject<{
-                        "@type": z.ZodLiteral<"HashValue">;
-                        method: z.ZodLiteral<"SHA256">;
-                        hex: z.ZodString;
-                    }, z.core.$strip>;
-                    asset_id: z.ZodUUID;
-                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                    version: z.ZodNumber;
-                    name: z.ZodString;
-                    href: z.ZodURL;
-                    expires: z.ZodOptional<z.ZodISODateTime>;
-                    size: z.ZodNumber;
-                    md5: z.ZodString;
-                    integrity: z.ZodString;
-                    params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                }, z.core.$strip>, z.ZodObject<{
-                    "@type": z.ZodLiteral<"HTMLScriptElement">;
-                    asset_id: z.ZodUUID;
-                    version: z.ZodNumber;
-                    name: z.ZodString;
-                    href: z.ZodURL;
-                    expires: z.ZodOptional<z.ZodISODateTime>;
-                    size: z.ZodNumber;
-                    hash: z.ZodObject<{
-                        "@type": z.ZodLiteral<"HashValue">;
-                        method: z.ZodLiteral<"SHA256">;
-                        hex: z.ZodString;
-                    }, z.core.$strip>;
-                    md5: z.ZodString;
-                    integrity: z.ZodString;
-                }, z.core.$strip>]>>>;
-            }, z.core.$strip>]>>;
-        }, z.core.$strip>>>;
-        cluster: z.ZodOptional<z.ZodObject<{
-            "@type": z.ZodLiteral<"Cluster">;
-            label: z.ZodString;
-            cluster_id: z.ZodUUID;
-            peers: z.ZodArray<z.ZodUUID>;
-            iceServers: z.ZodArray<z.ZodObject<{
-                "@type": z.ZodLiteral<"IceServer">;
-                urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
-                username: z.ZodOptional<z.ZodString>;
-                credential: z.ZodOptional<z.ZodString>;
-            }, z.core.$strip>>;
-            signalingServers: z.ZodArray<z.ZodObject<{
-                "@type": z.ZodLiteral<"SignalingServer">;
-                url: z.ZodURL;
-            }, z.core.$strip>>;
-            enableLoopback: z.ZodOptional<z.ZodBoolean>;
-        }, z.core.$strip>>;
-        '@type': z.ZodLiteral<"RecipeInput">;
-        publish_id: z.ZodUUID;
-        publisher_identity: z.ZodString;
-        canvas_viewports: z.ZodArray<z.ZodObject<{
-            '@type': z.ZodLiteral<"CanvasViewportInput">;
-            canvas_id: z.ZodUUID;
-            canvas_name: z.ZodString;
-            viewport_ids: z.ZodArray<z.ZodString>;
-        }, z.core.$strip>>;
-        derived_playlists: z.ZodOptional<z.ZodArray<z.ZodObject<{
-            '@type': z.ZodLiteral<"DerivedPlaylistAssignment">;
-            scheduled_playlist_id: z.ZodUUID;
-            playlist: z.ZodObject<{
-                "@type": z.ZodLiteral<"Playlist">;
-                playlist_id: z.ZodUUID;
-                name: z.ZodString;
-                tags: z.ZodArray<z.ZodString>;
-                entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
-                    "@type": z.ZodLiteral<"HTMLImageElement">;
-                    asset_id: z.ZodUUID;
-                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                    version: z.ZodNumber;
-                    name: z.ZodString;
-                    href: z.ZodURL;
-                    expires: z.ZodOptional<z.ZodISODateTime>;
-                    size: z.ZodNumber;
-                    hash: z.ZodObject<{
-                        "@type": z.ZodLiteral<"HashValue">;
-                        method: z.ZodLiteral<"SHA256">;
-                        hex: z.ZodString;
-                    }, z.core.$strip>;
-                    md5: z.ZodString;
-                    integrity: z.ZodString;
-                    duration: z.ZodNumber;
-                    params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                }, z.core.$strip>, z.ZodObject<{
-                    "@type": z.ZodLiteral<"HTMLVideoElement">;
-                    asset_id: z.ZodUUID;
-                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                    version: z.ZodNumber;
-                    name: z.ZodString;
-                    href: z.ZodURL;
-                    expires: z.ZodOptional<z.ZodISODateTime>;
-                    size: z.ZodNumber;
-                    hash: z.ZodObject<{
-                        "@type": z.ZodLiteral<"HashValue">;
-                        method: z.ZodLiteral<"SHA256">;
-                        hex: z.ZodString;
-                    }, z.core.$strip>;
-                    md5: z.ZodString;
-                    integrity: z.ZodString;
-                    duration: z.ZodNumber;
-                    params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                }, z.core.$strip>, z.ZodObject<{
-                    "@type": z.ZodLiteral<"CustomElement">;
-                    asset_id: z.ZodUUID;
-                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                    version: z.ZodNumber;
-                    name: z.ZodString;
-                    href: z.ZodURL;
-                    expires: z.ZodOptional<z.ZodISODateTime>;
-                    size: z.ZodNumber;
-                    hash: z.ZodObject<{
-                        "@type": z.ZodLiteral<"HashValue">;
-                        method: z.ZodLiteral<"SHA256">;
-                        hex: z.ZodString;
-                    }, z.core.$strip>;
-                    md5: z.ZodString;
-                    integrity: z.ZodString;
-                    duration: z.ZodNumber;
-                    params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                    sources: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
-                        "@type": z.ZodLiteral<"HTMLImageElement">;
-                        hash: z.ZodObject<{
-                            "@type": z.ZodLiteral<"HashValue">;
-                            method: z.ZodLiteral<"SHA256">;
-                            hex: z.ZodString;
-                        }, z.core.$strip>;
-                        asset_id: z.ZodUUID;
-                        derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                        version: z.ZodNumber;
-                        name: z.ZodString;
-                        href: z.ZodURL;
-                        expires: z.ZodOptional<z.ZodISODateTime>;
-                        size: z.ZodNumber;
-                        md5: z.ZodString;
-                        integrity: z.ZodString;
-                        params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                    }, z.core.$strip>, z.ZodObject<{
-                        "@type": z.ZodLiteral<"HTMLVideoElement">;
-                        hash: z.ZodObject<{
-                            "@type": z.ZodLiteral<"HashValue">;
-                            method: z.ZodLiteral<"SHA256">;
-                            hex: z.ZodString;
-                        }, z.core.$strip>;
-                        asset_id: z.ZodUUID;
-                        derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                        version: z.ZodNumber;
-                        name: z.ZodString;
-                        href: z.ZodURL;
-                        expires: z.ZodOptional<z.ZodISODateTime>;
-                        size: z.ZodNumber;
-                        md5: z.ZodString;
-                        integrity: z.ZodString;
-                        params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                    }, z.core.$strip>, z.ZodObject<{
-                        "@type": z.ZodLiteral<"HTMLScriptElement">;
-                        asset_id: z.ZodUUID;
-                        version: z.ZodNumber;
-                        name: z.ZodString;
-                        href: z.ZodURL;
-                        expires: z.ZodOptional<z.ZodISODateTime>;
-                        size: z.ZodNumber;
-                        hash: z.ZodObject<{
-                            "@type": z.ZodLiteral<"HashValue">;
-                            method: z.ZodLiteral<"SHA256">;
-                            hex: z.ZodString;
-                        }, z.core.$strip>;
-                        md5: z.ZodString;
-                        integrity: z.ZodString;
-                    }, z.core.$strip>]>>>;
-                }, z.core.$strip>]>>;
-                is_derived: z.ZodLiteral<true>;
-            }, z.core.$strip>;
-            viewports: z.ZodArray<z.ZodObject<{
-                '@type': z.ZodLiteral<"RecipeOutputDescriptor">;
-                canvas_id: z.ZodUUID;
-                viewport_id: z.ZodString;
-            }, z.core.$strip>>;
-        }, z.core.$strip>>>;
-    }, z.core.$strip>;
-    expires: z.ZodOptional<z.ZodISODateTime>;
-}, z.core.$strict>;
-/** @deprecated Use CreateRecipeBody. */
-export type CreateRecipeRequest = CreateRecipeBody;
 export declare const CreateRecipeResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateRecipeResponse">;
     recipe_outputs: z.ZodArray<z.ZodObject<{
@@ -5080,123 +4553,6 @@ export declare const CreatePlaylistBodySchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type CreatePlaylistBody = z.infer<typeof CreatePlaylistBodySchema>;
-/** @deprecated Use CreatePlaylistBodySchema. */
-export declare const CreatePlaylistRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreatePlaylistRequest">;
-    tenant_id: z.ZodUUID;
-    playlist_input: z.ZodObject<{
-        name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
-        entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
-            "@type": z.ZodLiteral<"HTMLImageElement">;
-            asset_id: z.ZodUUID;
-            derived_asset_id: z.ZodOptional<z.ZodUUID>;
-            version: z.ZodNumber;
-            name: z.ZodString;
-            href: z.ZodURL;
-            expires: z.ZodOptional<z.ZodISODateTime>;
-            size: z.ZodNumber;
-            hash: z.ZodObject<{
-                "@type": z.ZodLiteral<"HashValue">;
-                method: z.ZodLiteral<"SHA256">;
-                hex: z.ZodString;
-            }, z.core.$strip>;
-            md5: z.ZodString;
-            integrity: z.ZodString;
-            duration: z.ZodNumber;
-            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-        }, z.core.$strip>, z.ZodObject<{
-            "@type": z.ZodLiteral<"HTMLVideoElement">;
-            asset_id: z.ZodUUID;
-            derived_asset_id: z.ZodOptional<z.ZodUUID>;
-            version: z.ZodNumber;
-            name: z.ZodString;
-            href: z.ZodURL;
-            expires: z.ZodOptional<z.ZodISODateTime>;
-            size: z.ZodNumber;
-            hash: z.ZodObject<{
-                "@type": z.ZodLiteral<"HashValue">;
-                method: z.ZodLiteral<"SHA256">;
-                hex: z.ZodString;
-            }, z.core.$strip>;
-            md5: z.ZodString;
-            integrity: z.ZodString;
-            duration: z.ZodNumber;
-            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-        }, z.core.$strip>, z.ZodObject<{
-            "@type": z.ZodLiteral<"CustomElement">;
-            asset_id: z.ZodUUID;
-            derived_asset_id: z.ZodOptional<z.ZodUUID>;
-            version: z.ZodNumber;
-            name: z.ZodString;
-            href: z.ZodURL;
-            expires: z.ZodOptional<z.ZodISODateTime>;
-            size: z.ZodNumber;
-            hash: z.ZodObject<{
-                "@type": z.ZodLiteral<"HashValue">;
-                method: z.ZodLiteral<"SHA256">;
-                hex: z.ZodString;
-            }, z.core.$strip>;
-            md5: z.ZodString;
-            integrity: z.ZodString;
-            duration: z.ZodNumber;
-            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-            sources: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
-                "@type": z.ZodLiteral<"HTMLImageElement">;
-                hash: z.ZodObject<{
-                    "@type": z.ZodLiteral<"HashValue">;
-                    method: z.ZodLiteral<"SHA256">;
-                    hex: z.ZodString;
-                }, z.core.$strip>;
-                asset_id: z.ZodUUID;
-                derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                version: z.ZodNumber;
-                name: z.ZodString;
-                href: z.ZodURL;
-                expires: z.ZodOptional<z.ZodISODateTime>;
-                size: z.ZodNumber;
-                md5: z.ZodString;
-                integrity: z.ZodString;
-                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-            }, z.core.$strip>, z.ZodObject<{
-                "@type": z.ZodLiteral<"HTMLVideoElement">;
-                hash: z.ZodObject<{
-                    "@type": z.ZodLiteral<"HashValue">;
-                    method: z.ZodLiteral<"SHA256">;
-                    hex: z.ZodString;
-                }, z.core.$strip>;
-                asset_id: z.ZodUUID;
-                derived_asset_id: z.ZodOptional<z.ZodUUID>;
-                version: z.ZodNumber;
-                name: z.ZodString;
-                href: z.ZodURL;
-                expires: z.ZodOptional<z.ZodISODateTime>;
-                size: z.ZodNumber;
-                md5: z.ZodString;
-                integrity: z.ZodString;
-                params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-            }, z.core.$strip>, z.ZodObject<{
-                "@type": z.ZodLiteral<"HTMLScriptElement">;
-                asset_id: z.ZodUUID;
-                version: z.ZodNumber;
-                name: z.ZodString;
-                href: z.ZodURL;
-                expires: z.ZodOptional<z.ZodISODateTime>;
-                size: z.ZodNumber;
-                hash: z.ZodObject<{
-                    "@type": z.ZodLiteral<"HashValue">;
-                    method: z.ZodLiteral<"SHA256">;
-                    hex: z.ZodString;
-                }, z.core.$strip>;
-                md5: z.ZodString;
-                integrity: z.ZodString;
-            }, z.core.$strip>]>>>;
-        }, z.core.$strip>]>>;
-        '@type': z.ZodLiteral<"PlaylistInput">;
-    }, z.core.$strip>;
-}, z.core.$strip>;
-/** @deprecated Use CreatePlaylistBody. */
-export type CreatePlaylistRequest = CreatePlaylistBody;
 export declare const CreatePlaylistResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreatePlaylistResponse">;
     playlist_id: z.ZodUUID;
@@ -5357,37 +4713,6 @@ export declare const PatchPlaylistBodySchema: z.ZodObject<{
     }, z.core.$strip>], "op">>;
 }, z.core.$strip>;
 export type PatchPlaylistBody = z.infer<typeof PatchPlaylistBodySchema>;
-/** @deprecated Use PatchPlaylistBodySchema. */
-export declare const PatchPlaylistRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"PatchPlaylistRequest">;
-    patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"add">;
-        value: z.ZodAny;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"remove">;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"replace">;
-        value: z.ZodAny;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"move">;
-        from: z.ZodString;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"copy">;
-        from: z.ZodString;
-    }, z.core.$strip>, z.ZodObject<{
-        path: z.ZodString;
-        op: z.ZodLiteral<"test">;
-        value: z.ZodAny;
-        not: z.ZodOptional<z.ZodBoolean>;
-    }, z.core.$strip>], "op">>;
-}, z.core.$strip>;
-/** @deprecated Use PatchPlaylistBody. */
-export type PatchPlaylistRequest = PatchPlaylistBody;
 export declare const PatchPlaylistResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchPlaylistResponse">;
     playlist_record: z.ZodObject<{
@@ -5681,46 +5006,6 @@ export declare const QueryPlaylistByTemplateBodySchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type QueryPlaylistByTemplateBody = z.infer<typeof QueryPlaylistByTemplateBodySchema>;
-/** @deprecated Use QueryPlaylistByTemplateBodySchema. */
-export declare const QueryPlaylistByTemplateRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"QueryPlaylistByTemplateRequest">;
-    tenant_id: z.ZodUUID;
-    playlist_template: z.ZodObject<{
-        '@type': z.ZodLiteral<"PlaylistTemplate">;
-        name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
-        media_templates: z.ZodArray<z.ZodObject<{
-            '@type': z.ZodLiteral<"MediaTemplate">;
-            asset_id: z.ZodUUID;
-            version: z.ZodNumber;
-            params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-            duration_seconds: z.ZodNumber;
-            canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                '@type': z.ZodLiteral<"MediaCanvasFilter">;
-                canvas_ids: z.ZodArray<z.ZodUUID>;
-                filters: z.ZodArray<z.ZodObject<{
-                    '@type': z.ZodLiteral<"TranscoderThreeFilter">;
-                    sx: z.ZodOptional<z.ZodNumber>;
-                    sy: z.ZodOptional<z.ZodNumber>;
-                    sWidth: z.ZodNumber;
-                    sHeight: z.ZodNumber;
-                    dx: z.ZodOptional<z.ZodNumber>;
-                    dy: z.ZodOptional<z.ZodNumber>;
-                    dWidth: z.ZodNumber;
-                    dHeight: z.ZodNumber;
-                }, z.core.$strip>>;
-            }, z.core.$strip>>>;
-            canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                '@type': z.ZodLiteral<"MediaCanvasTranscodeHint">;
-                canvas_ids: z.ZodArray<z.ZodUUID>;
-                mime_type: z.ZodString;
-                codecs: z.ZodArray<z.ZodString>;
-            }, z.core.$strip>>>;
-        }, z.core.$strip>>;
-    }, z.core.$strip>;
-}, z.core.$strip>;
-/** @deprecated Use QueryPlaylistByTemplateBody. */
-export type QueryPlaylistByTemplateRequest = QueryPlaylistByTemplateBody;
 export declare const QueryPlaylistByTemplateResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"QueryPlaylistByTemplateResponse">;
     playlist: z.ZodObject<{
@@ -5943,7 +5228,7 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
             scheduled_playlist_id: z.ZodUUID;
             priority: z.ZodNumber;
             start: z.ZodISODateTime;
-            timeZone: z.ZodString;
+            time_zone: z.ZodString;
             duration: z.ZodString;
             playlist: z.ZodObject<{
                 "@type": z.ZodLiteral<"Playlist">;
@@ -6057,7 +5342,7 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
                     }, z.core.$strip>]>>>;
                 }, z.core.$strip>]>>;
             }, z.core.$strip>;
-            recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"RecurrenceRule">;
                 frequency: z.ZodEnum<{
                     secondly: "secondly";
@@ -6069,7 +5354,7 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
                     yearly: "yearly";
                 }>;
                 interval: z.ZodOptional<z.ZodNumber>;
-                firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                first_day_of_week: z.ZodOptional<z.ZodEnum<{
                     mo: "mo";
                     tu: "tu";
                     we: "we";
@@ -6078,7 +5363,7 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
                     sa: "sa";
                     su: "su";
                 }>>;
-                byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     day: z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
@@ -6088,22 +5373,22 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>;
-                    nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                    nth_of_period: z.ZodOptional<z.ZodNumber>;
                 }, z.core.$strip>>>;
-                byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                timeZone: z.ZodOptional<z.ZodString>;
+                by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                time_zone: z.ZodOptional<z.ZodString>;
                 times: z.ZodOptional<z.ZodNumber>;
                 until: z.ZodOptional<z.ZodISODateTime>;
             }, z.core.$strip>>>;
-            recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-            onceOn: z.ZodOptional<z.ZodObject<{
+            recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+            once_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -6111,7 +5396,7 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
                     code: z.ZodString;
                 }, z.core.$strip>;
             }, z.core.$strip>>;
-            enableOn: z.ZodOptional<z.ZodObject<{
+            enable_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -6119,7 +5404,7 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
                     code: z.ZodString;
                 }, z.core.$strip>;
             }, z.core.$strip>>;
-            disableOn: z.ZodOptional<z.ZodObject<{
+            disable_on: z.ZodOptional<z.ZodObject<{
                 "@type": z.ZodLiteral<"DOMEvent">;
                 type: z.ZodString;
                 match: z.ZodObject<{
@@ -6245,17 +5530,17 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
             label: z.ZodString;
             cluster_id: z.ZodUUID;
             peers: z.ZodArray<z.ZodUUID>;
-            iceServers: z.ZodArray<z.ZodObject<{
+            ice_servers: z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"IceServer">;
                 urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                 username: z.ZodOptional<z.ZodString>;
                 credential: z.ZodOptional<z.ZodString>;
             }, z.core.$strip>>;
-            signalingServers: z.ZodArray<z.ZodObject<{
+            signaling_servers: z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"SignalingServer">;
                 url: z.ZodURL;
             }, z.core.$strip>>;
-            enableLoopback: z.ZodOptional<z.ZodBoolean>;
+            enable_loopback: z.ZodOptional<z.ZodBoolean>;
         }, z.core.$strip>>;
         '@type': z.ZodLiteral<"RecipeInput">;
         publish_id: z.ZodUUID;
@@ -6674,7 +5959,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                 scheduled_playlist_id: z.ZodUUID;
                 priority: z.ZodNumber;
                 start: z.ZodISODateTime;
-                timeZone: z.ZodString;
+                time_zone: z.ZodString;
                 duration: z.ZodString;
                 playlist: z.ZodObject<{
                     "@type": z.ZodLiteral<"Playlist">;
@@ -6788,7 +6073,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         }, z.core.$strip>]>>>;
                     }, z.core.$strip>]>>;
                 }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"RecurrenceRule">;
                     frequency: z.ZodEnum<{
                         secondly: "secondly";
@@ -6800,7 +6085,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         yearly: "yearly";
                     }>;
                     interval: z.ZodOptional<z.ZodNumber>;
-                    firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                    first_day_of_week: z.ZodOptional<z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
                         we: "we";
@@ -6809,7 +6094,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         day: z.ZodEnum<{
                             mo: "mo";
                             tu: "tu";
@@ -6819,22 +6104,22 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                             sa: "sa";
                             su: "su";
                         }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                        nth_of_period: z.ZodOptional<z.ZodNumber>;
                     }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    timeZone: z.ZodOptional<z.ZodString>;
+                    by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    time_zone: z.ZodOptional<z.ZodString>;
                     times: z.ZodOptional<z.ZodNumber>;
                     until: z.ZodOptional<z.ZodISODateTime>;
                 }, z.core.$strip>>>;
-                recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-                onceOn: z.ZodOptional<z.ZodObject<{
+                recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+                once_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -6842,7 +6127,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                enableOn: z.ZodOptional<z.ZodObject<{
+                enable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -6850,7 +6135,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                disableOn: z.ZodOptional<z.ZodObject<{
+                disable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -6976,17 +6261,17 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                 label: z.ZodString;
                 cluster_id: z.ZodUUID;
                 peers: z.ZodArray<z.ZodUUID>;
-                iceServers: z.ZodArray<z.ZodObject<{
+                ice_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"IceServer">;
                     urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                     username: z.ZodOptional<z.ZodString>;
                     credential: z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>>;
-                signalingServers: z.ZodArray<z.ZodObject<{
+                signaling_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"SignalingServer">;
                     url: z.ZodURL;
                 }, z.core.$strip>>;
-                enableLoopback: z.ZodOptional<z.ZodBoolean>;
+                enable_loopback: z.ZodOptional<z.ZodBoolean>;
             }, z.core.$strip>>;
             recipe_id: z.ZodUUID;
             publish_id: z.ZodUUID;
@@ -7251,7 +6536,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                 scheduled_playlist_id: z.ZodUUID;
                 priority: z.ZodNumber;
                 start: z.ZodISODateTime;
-                timeZone: z.ZodString;
+                time_zone: z.ZodString;
                 duration: z.ZodString;
                 playlist: z.ZodObject<{
                     "@type": z.ZodLiteral<"Playlist">;
@@ -7365,7 +6650,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         }, z.core.$strip>]>>>;
                     }, z.core.$strip>]>>;
                 }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"RecurrenceRule">;
                     frequency: z.ZodEnum<{
                         secondly: "secondly";
@@ -7377,7 +6662,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         yearly: "yearly";
                     }>;
                     interval: z.ZodOptional<z.ZodNumber>;
-                    firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                    first_day_of_week: z.ZodOptional<z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
                         we: "we";
@@ -7386,7 +6671,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         day: z.ZodEnum<{
                             mo: "mo";
                             tu: "tu";
@@ -7396,22 +6681,22 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                             sa: "sa";
                             su: "su";
                         }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                        nth_of_period: z.ZodOptional<z.ZodNumber>;
                     }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    timeZone: z.ZodOptional<z.ZodString>;
+                    by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    time_zone: z.ZodOptional<z.ZodString>;
                     times: z.ZodOptional<z.ZodNumber>;
                     until: z.ZodOptional<z.ZodISODateTime>;
                 }, z.core.$strip>>>;
-                recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-                onceOn: z.ZodOptional<z.ZodObject<{
+                recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+                once_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -7419,7 +6704,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                enableOn: z.ZodOptional<z.ZodObject<{
+                enable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -7427,7 +6712,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                disableOn: z.ZodOptional<z.ZodObject<{
+                disable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -7553,17 +6838,17 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                 label: z.ZodString;
                 cluster_id: z.ZodUUID;
                 peers: z.ZodArray<z.ZodUUID>;
-                iceServers: z.ZodArray<z.ZodObject<{
+                ice_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"IceServer">;
                     urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                     username: z.ZodOptional<z.ZodString>;
                     credential: z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>>;
-                signalingServers: z.ZodArray<z.ZodObject<{
+                signaling_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"SignalingServer">;
                     url: z.ZodURL;
                 }, z.core.$strip>>;
-                enableLoopback: z.ZodOptional<z.ZodBoolean>;
+                enable_loopback: z.ZodOptional<z.ZodBoolean>;
             }, z.core.$strip>>;
         }, z.core.$strip>;
         create_timestamp: z.ZodISODateTime;
@@ -7785,7 +7070,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                 scheduled_playlist_id: z.ZodUUID;
                 priority: z.ZodNumber;
                 start: z.ZodISODateTime;
-                timeZone: z.ZodString;
+                time_zone: z.ZodString;
                 duration: z.ZodString;
                 playlist: z.ZodObject<{
                     "@type": z.ZodLiteral<"Playlist">;
@@ -7899,7 +7184,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         }, z.core.$strip>]>>>;
                     }, z.core.$strip>]>>;
                 }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"RecurrenceRule">;
                     frequency: z.ZodEnum<{
                         secondly: "secondly";
@@ -7911,7 +7196,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         yearly: "yearly";
                     }>;
                     interval: z.ZodOptional<z.ZodNumber>;
-                    firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                    first_day_of_week: z.ZodOptional<z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
                         we: "we";
@@ -7920,7 +7205,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         day: z.ZodEnum<{
                             mo: "mo";
                             tu: "tu";
@@ -7930,22 +7215,22 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                             sa: "sa";
                             su: "su";
                         }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                        nth_of_period: z.ZodOptional<z.ZodNumber>;
                     }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    timeZone: z.ZodOptional<z.ZodString>;
+                    by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    time_zone: z.ZodOptional<z.ZodString>;
                     times: z.ZodOptional<z.ZodNumber>;
                     until: z.ZodOptional<z.ZodISODateTime>;
                 }, z.core.$strip>>>;
-                recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-                onceOn: z.ZodOptional<z.ZodObject<{
+                recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+                once_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -7953,7 +7238,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                enableOn: z.ZodOptional<z.ZodObject<{
+                enable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -7961,7 +7246,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                disableOn: z.ZodOptional<z.ZodObject<{
+                disable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -8087,17 +7372,17 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                 label: z.ZodString;
                 cluster_id: z.ZodUUID;
                 peers: z.ZodArray<z.ZodUUID>;
-                iceServers: z.ZodArray<z.ZodObject<{
+                ice_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"IceServer">;
                     urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                     username: z.ZodOptional<z.ZodString>;
                     credential: z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>>;
-                signalingServers: z.ZodArray<z.ZodObject<{
+                signaling_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"SignalingServer">;
                     url: z.ZodURL;
                 }, z.core.$strip>>;
-                enableLoopback: z.ZodOptional<z.ZodBoolean>;
+                enable_loopback: z.ZodOptional<z.ZodBoolean>;
             }, z.core.$strip>>;
         }, z.core.$strip>;
         create_timestamp: z.ZodISODateTime;
@@ -8187,7 +7472,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                 scheduled_playlist_id: z.ZodUUID;
                 priority: z.ZodNumber;
                 start: z.ZodISODateTime;
-                timeZone: z.ZodString;
+                time_zone: z.ZodString;
                 duration: z.ZodString;
                 playlist: z.ZodObject<{
                     "@type": z.ZodLiteral<"Playlist">;
@@ -8301,7 +7586,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         }, z.core.$strip>]>>>;
                     }, z.core.$strip>]>>;
                 }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"RecurrenceRule">;
                     frequency: z.ZodEnum<{
                         secondly: "secondly";
@@ -8313,7 +7598,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         yearly: "yearly";
                     }>;
                     interval: z.ZodOptional<z.ZodNumber>;
-                    firstDayOfWeek: z.ZodOptional<z.ZodEnum<{
+                    first_day_of_week: z.ZodOptional<z.ZodEnum<{
                         mo: "mo";
                         tu: "tu";
                         we: "we";
@@ -8322,7 +7607,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         day: z.ZodEnum<{
                             mo: "mo";
                             tu: "tu";
@@ -8332,22 +7617,22 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                             sa: "sa";
                             su: "su";
                         }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                        nth_of_period: z.ZodOptional<z.ZodNumber>;
                     }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byYearDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byWeekNo: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byHour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMinute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySecond: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    timeZone: z.ZodOptional<z.ZodString>;
+                    by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_year_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_week_no: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_hour: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_minute: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_second: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    time_zone: z.ZodOptional<z.ZodString>;
                     times: z.ZodOptional<z.ZodNumber>;
                     until: z.ZodOptional<z.ZodISODateTime>;
                 }, z.core.$strip>>>;
-                recurrenceOverrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
-                onceOn: z.ZodOptional<z.ZodObject<{
+                recurrence_overrides: z.ZodOptional<z.ZodRecord<z.ZodISODateTime, z.ZodRecord<z.ZodString, z.ZodJSONSchema>>>;
+                once_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -8355,7 +7640,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                enableOn: z.ZodOptional<z.ZodObject<{
+                enable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -8363,7 +7648,7 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         code: z.ZodString;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
-                disableOn: z.ZodOptional<z.ZodObject<{
+                disable_on: z.ZodOptional<z.ZodObject<{
                     "@type": z.ZodLiteral<"DOMEvent">;
                     type: z.ZodString;
                     match: z.ZodObject<{
@@ -8489,17 +7774,17 @@ export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                 label: z.ZodString;
                 cluster_id: z.ZodUUID;
                 peers: z.ZodArray<z.ZodUUID>;
-                iceServers: z.ZodArray<z.ZodObject<{
+                ice_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"IceServer">;
                     urls: z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>;
                     username: z.ZodOptional<z.ZodString>;
                     credential: z.ZodOptional<z.ZodString>;
                 }, z.core.$strip>>;
-                signalingServers: z.ZodArray<z.ZodObject<{
+                signaling_servers: z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"SignalingServer">;
                     url: z.ZodURL;
                 }, z.core.$strip>>;
-                enableLoopback: z.ZodOptional<z.ZodBoolean>;
+                enable_loopback: z.ZodOptional<z.ZodBoolean>;
             }, z.core.$strip>>;
             recipe_id: z.ZodUUID;
             publish_id: z.ZodUUID;

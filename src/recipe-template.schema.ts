@@ -81,7 +81,7 @@ export namespace RecipeTemplateSchema {
 			.describe('Type of the Nth day object'),
 		day: z.enum(['mo', 'tu', 'we', 'th', 'fr', 'sa', 'su'])
 			.describe('Day of the week'),
-		nthOfPeriod: z.number().int().optional()
+		nth_of_period: z.number().int().optional()
 			.describe('Nth day of the period'),
 	}).register(dsbunnyRegistry, {
 		id: 'NDaySchema',
@@ -104,13 +104,13 @@ export namespace RecipeTemplateSchema {
 			.describe('Frequency of the recurrence rule'),
 		interval: z.number().int().min(1).max(1000).optional()
 			.describe('Interval of the recurrence rule'),
-		byDay: z.array(NDaySchema).optional()
+		by_day: z.array(NDaySchema).optional()
 			.describe('Array of Nth days'),
-		byMonthDay: z.array(z.number().int().min(1).max(31)).optional()
+		by_month_day: z.array(z.number().int().min(1).max(31)).optional()
 			.describe('Array of month days'),
-		byMonth: z.array(z.number().int().min(1).max(12)).optional()
+		by_month: z.array(z.number().int().min(1).max(12)).optional()
 			.describe('Array of months'),
-		bySetPosition: z.array(z.number().int()).optional()
+		by_set_position: z.array(z.number().int()).optional()
 			.describe('Array of set positions'),
 		times: z.number().int().min(1).max(1000).optional()
 			.describe('Number of times the recurrence rule repeats'),
@@ -129,12 +129,12 @@ export namespace RecipeTemplateSchema {
 			.describe('Priority of the event'),
 		start: z.iso.datetime()
 			.describe('ISO datetime of the start of the event'),
-		timeZone: z.string()
+		time_zone: z.string()
 			.describe('Time zone of the event'),
 		duration: z.string()
 			.describe('Duration of the event'),
 		playlist: PlaylistTemplateSchema,
-		recurrenceRules: z.array(RecurrenceRuleTemplateSchema).optional()
+		recurrence_rules: z.array(RecurrenceRuleTemplateSchema).optional()
 			.describe('Array of recurrence rule templates'),
 	}).register(dsbunnyRegistry, {
 		id: 'ScheduledPlaylistTemplateSchema',

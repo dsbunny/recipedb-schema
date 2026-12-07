@@ -1,4 +1,8 @@
 # Changelog
+## v6.0.9
+- Convert query and path parameters to follow snake_case.
+- Remove deprecated schemas.
+
 ## v5.0.8
 - Add `@type` fields to all schemas to enable discovery.
 - Nest schema structures to preserve `@type` values.

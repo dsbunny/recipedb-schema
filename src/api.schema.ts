@@ -1,5 +1,12 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
+//
 // `@type` field is optional for requests with no other required fields.
+//
+// Query and path parameters together with schema fields all follow snake_case
+// convention for consistency with the API design.
+//
+// Schema and type names follow PascalCase convention for consistency with the
+// API design.
 
 import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
@@ -323,10 +330,7 @@ export const CreateRecipeBodySchema = z.strictObject({
 	description: 'Create recipe request schema',
 });
 export type CreateRecipeBody = z.infer<typeof CreateRecipeBodySchema>;
-/** @deprecated Use CreateRecipeBodySchema. */
-export const CreateRecipeRequestSchema = CreateRecipeBodySchema;
-/** @deprecated Use CreateRecipeBody. */
-export type CreateRecipeRequest = CreateRecipeBody;
+
 export const CreateRecipeResponseSchema = z.object({
 	'@type': z.literal('CreateRecipeResponse')
 		.describe('Type of the create recipe response object'),
@@ -354,10 +358,7 @@ export const CreatePlaylistBodySchema = z.object({
 	description: 'Create playlist request schema',
 });
 export type CreatePlaylistBody = z.infer<typeof CreatePlaylistBodySchema>;
-/** @deprecated Use CreatePlaylistBodySchema. */
-export const CreatePlaylistRequestSchema = CreatePlaylistBodySchema;
-/** @deprecated Use CreatePlaylistBody. */
-export type CreatePlaylistRequest = CreatePlaylistBody;
+
 export const CreatePlaylistResponseSchema = z.object({
 	'@type': z.literal('CreatePlaylistResponse')
 		.describe('Type of the create playlist response object'),
@@ -379,6 +380,7 @@ export const GetPlaylistRequestSchema = z.object({
 	description: 'Get playlist request schema',
 });
 export type GetPlaylistRequest = z.infer<typeof GetPlaylistRequestSchema>;
+
 export const GetPlaylistResponseSchema = z.object({
 	'@type': z.literal('GetPlaylistResponse')
 		.describe('Type of the get playlist response object'),
@@ -398,10 +400,7 @@ export const PatchPlaylistBodySchema = z.object({
 	description: 'Patch playlist request schema',
 });
 export type PatchPlaylistBody = z.infer<typeof PatchPlaylistBodySchema>;
-/** @deprecated Use PatchPlaylistBodySchema. */
-export const PatchPlaylistRequestSchema = PatchPlaylistBodySchema;
-/** @deprecated Use PatchPlaylistBody. */
-export type PatchPlaylistRequest = PatchPlaylistBody;
+
 export const PatchPlaylistResponseSchema = z.object({
 	'@type': z.literal('PatchPlaylistResponse')
 		.describe('Type of the patch playlist response object'),
@@ -420,6 +419,7 @@ export const DeletePlaylistRequestSchema = z.object({
 	description: 'Delete playlist request schema',
 });
 export type DeletePlaylistRequest = z.infer<typeof DeletePlaylistRequestSchema>;
+
 export const DeletePlaylistResponseSchema = z.object({
 	'@type': z.literal('DeletePlaylistResponse')
 		.describe('Type of the delete playlist response object'),
@@ -437,6 +437,7 @@ export const ListPlaylistsRequestSchema = z.object({
 	description: 'List playlists request schema',
 });
 export type ListPlaylistsRequest = z.infer<typeof ListPlaylistsRequestSchema>;
+
 export const ListPlaylistsResponseSchema = z.object({
 	'@type': z.literal('ListPlaylistsResponse')
 		.describe('Type of the list playlists response object'),
@@ -461,10 +462,7 @@ export const QueryPlaylistByTemplateBodySchema = z.object({
 	description: 'Query playlist by template request schema',
 });
 export type QueryPlaylistByTemplateBody = z.infer<typeof QueryPlaylistByTemplateBodySchema>;
-/** @deprecated Use QueryPlaylistByTemplateBodySchema. */
-export const QueryPlaylistByTemplateRequestSchema = QueryPlaylistByTemplateBodySchema;
-/** @deprecated Use QueryPlaylistByTemplateBody. */
-export type QueryPlaylistByTemplateRequest = QueryPlaylistByTemplateBody;
+
 export const QueryPlaylistByTemplateResponseSchema = z.object({
 	'@type': z.literal('QueryPlaylistByTemplateResponse')
 		.describe('Type of the query playlist by template response object'),
@@ -483,6 +481,7 @@ export const GetPlaylistSuggestionsRequestSchema = z.object({
 	description: 'Get playlist suggestions request schema',
 });
 export type GetPlaylistSuggestionsRequest = z.infer<typeof GetPlaylistSuggestionsRequestSchema>;
+
 export const GetPlaylistSuggestionsResponseSchema = z.object({
 	'@type': z.literal('GetPlaylistSuggestionsResponse').optional()
 		.describe('Type of the get playlist suggestions response object'),
@@ -504,6 +503,7 @@ export const GetRecipeInputSuggestionsRequestSchema = z.object({
 	description: 'Get recipe input suggestions request schema',
 });
 export type GetRecipeInputSuggestionsRequest = z.infer<typeof GetRecipeInputSuggestionsRequestSchema>;
+
 export const GetRecipeInputSuggestionsResponseSchema = z.object({
 	'@type': z.literal('GetRecipeInputSuggestionsResponse').optional()
 		.describe('Type of the get recipe input suggestions response object'),
@@ -578,13 +578,17 @@ export const RecipeDbResponseSchema = z.union([
 export type RecipeDbResponse = z.infer<typeof RecipeDbResponseSchema>;
 // #endregion
 
-export const RecipeDbRecipeIdParamsSchema = z.object({ recipe_id: z.string() }).register(dsbunnyRegistry, {
+export const RecipeDbRecipeIdParamsSchema = z.object({
+	recipe_id: z.string(),
+}).register(dsbunnyRegistry, {
 	id: 'RecipeDbRecipeIdParamsSchema',
 	description: 'RecipeDB recipe ID path parameter schema',
 });
 export type RecipeDbRecipeIdParams = z.infer<typeof RecipeDbRecipeIdParamsSchema>;
 
-export const PlaylistIdParamsSchema = z.object({ playlist_id: z.string() }).register(dsbunnyRegistry, {
+export const PlaylistIdParamsSchema = z.object({
+	playlist_id: z.string(),
+}).register(dsbunnyRegistry, {
 	id: 'PlaylistIdParamsSchema',
 	description: 'PlaylistIdParams schema',
 });
@@ -600,13 +604,17 @@ const commaSeparatedStrings = z.codec(
 	},
 );
 
-export const RecipeIdQuerySchema = z.object({ recipe_id: commaSeparatedStrings }).register(dsbunnyRegistry, {
+export const RecipeIdQuerySchema = z.object({
+	recipe_id: commaSeparatedStrings,
+}).register(dsbunnyRegistry, {
 	id: 'RecipeIdQuerySchema',
 	description: 'RecipeIdQuery schema',
 });
 export type RecipeIdQuery = z.infer<typeof RecipeIdQuerySchema>;
 
-export const PlaylistIdQuerySchema = z.object({ playlist_id: z.array(z.string()) }).register(dsbunnyRegistry, {
+export const PlaylistIdQuerySchema = z.object({
+	playlist_id: z.array(z.string()),
+}).register(dsbunnyRegistry, {
 	id: 'PlaylistIdQuerySchema',
 	description: 'PlaylistIdQuery schema',
 });
@@ -664,7 +672,9 @@ export const GetRecipeInputSuggestionsQuerySchema = z.object({
 });
 export type GetRecipeInputSuggestionsQuery = z.infer<typeof GetRecipeInputSuggestionsQuerySchema>;
 
-export const GetPlaylistAvailabilityQuerySchema = z.object({ name: z.string() }).register(dsbunnyRegistry, {
+export const GetPlaylistAvailabilityQuerySchema = z.object({
+	name: z.string(),
+}).register(dsbunnyRegistry, {
 	id: 'GetPlaylistAvailabilityQuerySchema',
 	description: 'GetPlaylistAvailabilityQuery schema',
 });
