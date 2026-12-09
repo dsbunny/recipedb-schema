@@ -1,4 +1,7 @@
 # Changelog
+## v6.1.10
+- Add optional `client_request_token` to the request for recipe and playlist creation.
+
 ## v6.0.9
 - Convert query and path parameters to follow snake_case.
 - Remove deprecated schemas.

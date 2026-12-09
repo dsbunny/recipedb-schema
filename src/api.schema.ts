@@ -319,6 +319,8 @@ export type GetRecipeInputResponse = z.infer<typeof GetRecipeInputResponseSchema
 export const CreateRecipeBodySchema = z.strictObject({
 	'@type': z.literal('CreateRecipeRequest')
 		.describe('Type of the create recipe request object'),
+	client_request_token: z.string().max(64).optional()
+		.describe('Client request token for short-term idempotency.'),
 	tenant_id: z.uuid()
 		.describe('Tenant ID'),
 	recipe_input: RecipeInputSchema
@@ -349,6 +351,8 @@ export type CreateRecipeResponse = z.infer<typeof CreateRecipeResponseSchema>;
 export const CreatePlaylistBodySchema = z.object({
 	'@type': z.literal('CreatePlaylistRequest')
 		.describe('Type of the create playlist request object'),
+	client_request_token: z.string().max(64).optional()
+		.describe('Client request token for short-term idempotency.'),
 	tenant_id: z.uuid()
 		.describe('Tenant ID'),
 	playlist_input: PlaylistInputSchema
