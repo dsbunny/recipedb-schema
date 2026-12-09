@@ -1871,35 +1871,6 @@ export declare const RecipeOutputRecordSchema: z.ZodObject<{
     is_expired: z.ZodBoolean;
 }, z.core.$strip>;
 export type RecipeOutputRecord = z.infer<typeof RecipeOutputRecordSchema>;
-export declare const ListRecipeInputsRequestSchema: z.ZodObject<{
-    sort_dir: z.ZodOptional<z.ZodEnum<{
-        asc: "asc";
-        desc: "desc";
-    }>>;
-    max_results: z.ZodOptional<z.ZodNumber>;
-    next_token: z.ZodOptional<z.ZodString>;
-    '@type': z.ZodLiteral<"ListRecipeInputsRequest">;
-    validity: z.ZodOptional<z.ZodEnum<{
-        all: "all";
-        valid: "valid";
-        expired: "expired";
-        latest: "latest";
-        active: "active";
-    }>>;
-    publish_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    canvas_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    viewport_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    playlist_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    asset_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    sort_by: z.ZodOptional<z.ZodEnum<{
-        create_timestamp: "create_timestamp";
-        modify_timestamp: "modify_timestamp";
-        expiry_timestamp: "expiry_timestamp";
-        publisher_identity: "publisher_identity";
-    }>>;
-}, z.core.$strip>;
-export type ListRecipeInputsRequest = z.infer<typeof ListRecipeInputsRequestSchema>;
 export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"ListRecipeInputsResponse">;
     recipe_inputs: z.ZodArray<z.ZodObject<{
@@ -2437,31 +2408,6 @@ export declare const ListRecipeInputsResponseSchema: z.ZodObject<{
     next_token: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type ListRecipeInputsResponse = z.infer<typeof ListRecipeInputsResponseSchema>;
-export declare const ListRecipesRequestSchema: z.ZodObject<{
-    validity: z.ZodOptional<z.ZodEnum<{
-        all: "all";
-        valid: "valid";
-        expired: "expired";
-    }>>;
-    sort_dir: z.ZodOptional<z.ZodEnum<{
-        asc: "asc";
-        desc: "desc";
-    }>>;
-    max_results: z.ZodOptional<z.ZodNumber>;
-    next_token: z.ZodOptional<z.ZodString>;
-    '@type': z.ZodLiteral<"ListRecipesRequest">;
-    recipe_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    publish_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    canvas_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    viewport_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    sort_by: z.ZodOptional<z.ZodEnum<{
-        create_timestamp: "create_timestamp";
-        modify_timestamp: "modify_timestamp";
-        expiry_timestamp: "expiry_timestamp";
-        publisher_identity: "publisher_identity";
-    }>>;
-}, z.core.$strip>;
-export type ListRecipesRequest = z.infer<typeof ListRecipesRequestSchema>;
 export declare const ListRecipesResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"ListRecipesResponse">;
     recipes: z.ZodArray<z.ZodObject<{
@@ -2892,10 +2838,6 @@ export declare const ListRecipesResponseSchema: z.ZodObject<{
     next_token: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type ListRecipesResponse = z.infer<typeof ListRecipesResponseSchema>;
-export declare const GetRecipeRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetRecipeRequest">;
-}, z.core.$strip>>;
-export type GetRecipeRequest = z.infer<typeof GetRecipeRequestSchema>;
 export declare const GetRecipeResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"GetRecipeResponse">;
     recipe_output: z.ZodObject<{
@@ -3325,10 +3267,6 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type GetRecipeResponse = z.infer<typeof GetRecipeResponseSchema>;
-export declare const GetRecipeLinkRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetRecipeLinkRequest">;
-}, z.core.$strip>>;
-export type GetRecipeLinkRequest = z.infer<typeof GetRecipeLinkRequestSchema>;
 export declare const GetRecipeLinkResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"GetRecipeLinkResponse">;
     recipe_link: z.ZodObject<{
@@ -3348,10 +3286,6 @@ export declare const GetRecipeLinkResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type GetRecipeLinkResponse = z.infer<typeof GetRecipeLinkResponseSchema>;
-export declare const GetRecipeInputRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetRecipeInputRequest">;
-}, z.core.$strip>>;
-export type GetRecipeInputRequest = z.infer<typeof GetRecipeInputRequestSchema>;
 export declare const GetRecipeInputResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"GetRecipeInputResponse">;
     recipe_input: z.ZodObject<{
@@ -3889,7 +3823,7 @@ export declare const GetRecipeInputResponseSchema: z.ZodObject<{
 }, z.core.$strip>;
 export type GetRecipeInputResponse = z.infer<typeof GetRecipeInputResponseSchema>;
 export declare const CreateRecipeBodySchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateRecipeRequest">;
+    '@type': z.ZodLiteral<"CreateRecipeBody">;
     client_request_token: z.ZodOptional<z.ZodString>;
     tenant_id: z.ZodUUID;
     recipe_input: z.ZodObject<{
@@ -4440,7 +4374,7 @@ export declare const CreateRecipeResponseSchema: z.ZodObject<{
 }, z.core.$strip>;
 export type CreateRecipeResponse = z.infer<typeof CreateRecipeResponseSchema>;
 export declare const CreatePlaylistBodySchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreatePlaylistRequest">;
+    '@type': z.ZodLiteral<"CreatePlaylistBody">;
     client_request_token: z.ZodOptional<z.ZodString>;
     tenant_id: z.ZodUUID;
     playlist_input: z.ZodObject<{
@@ -4561,10 +4495,6 @@ export declare const CreatePlaylistResponseSchema: z.ZodObject<{
     create_timestamp: z.ZodISODateTime;
 }, z.core.$strip>;
 export type CreatePlaylistResponse = z.infer<typeof CreatePlaylistResponseSchema>;
-export declare const GetPlaylistRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetPlaylistRequest">;
-}, z.core.$strip>>;
-export type GetPlaylistRequest = z.infer<typeof GetPlaylistRequestSchema>;
 export declare const GetPlaylistResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"GetPlaylistResponse">;
     playlist_record: z.ZodObject<{
@@ -4687,7 +4617,7 @@ export declare const GetPlaylistResponseSchema: z.ZodObject<{
 }, z.core.$strip>;
 export type GetPlaylistResponse = z.infer<typeof GetPlaylistResponseSchema>;
 export declare const PatchPlaylistBodySchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"PatchPlaylistRequest">;
+    '@type': z.ZodLiteral<"PatchPlaylistBody">;
     patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
         path: z.ZodString;
         op: z.ZodLiteral<"add">;
@@ -4836,18 +4766,10 @@ export declare const PatchPlaylistResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type PatchPlaylistResponse = z.infer<typeof PatchPlaylistResponseSchema>;
-export declare const DeletePlaylistRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"DeletePlaylistRequest">;
-}, z.core.$strip>>;
-export type DeletePlaylistRequest = z.infer<typeof DeletePlaylistRequestSchema>;
 export declare const DeletePlaylistResponseSchema: z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"DeletePlaylistResponse">;
 }, z.core.$strip>>;
 export type DeletePlaylistResponse = z.infer<typeof DeletePlaylistResponseSchema>;
-export declare const ListPlaylistsRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"ListPlaylistsRequest">;
-}, z.core.$strip>>;
-export type ListPlaylistsRequest = z.infer<typeof ListPlaylistsRequestSchema>;
 export declare const ListPlaylistsResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"ListPlaylistsResponse">;
     playlist_records: z.ZodArray<z.ZodObject<{
@@ -4971,7 +4893,7 @@ export declare const ListPlaylistsResponseSchema: z.ZodObject<{
 }, z.core.$strip>;
 export type ListPlaylistsResponse = z.infer<typeof ListPlaylistsResponseSchema>;
 export declare const QueryPlaylistByTemplateBodySchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"QueryPlaylistByTemplateRequest">;
+    '@type': z.ZodLiteral<"QueryPlaylistByTemplateBody">;
     tenant_id: z.ZodUUID;
     playlist_template: z.ZodObject<{
         '@type': z.ZodLiteral<"PlaylistTemplate">;
@@ -5124,37 +5046,25 @@ export declare const QueryPlaylistByTemplateResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type QueryPlaylistByTemplateResponse = z.infer<typeof QueryPlaylistByTemplateResponseSchema>;
-export declare const GetPlaylistSuggestionsRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetPlaylistSuggestionsRequest">;
-}, z.core.$strip>>;
-export type GetPlaylistSuggestionsRequest = z.infer<typeof GetPlaylistSuggestionsRequestSchema>;
 export declare const GetPlaylistSuggestionsResponseSchema: z.ZodObject<{
     '@type': z.ZodOptional<z.ZodLiteral<"GetPlaylistSuggestionsResponse">>;
     c: z.ZodString;
     s: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type GetPlaylistSuggestionsResponse = z.infer<typeof GetPlaylistSuggestionsResponseSchema>;
-export declare const GetRecipeInputSuggestionsRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetRecipeInputSuggestionsRequest">;
-}, z.core.$strip>>;
-export type GetRecipeInputSuggestionsRequest = z.infer<typeof GetRecipeInputSuggestionsRequestSchema>;
 export declare const GetRecipeInputSuggestionsResponseSchema: z.ZodObject<{
     '@type': z.ZodOptional<z.ZodLiteral<"GetRecipeInputSuggestionsResponse">>;
     c: z.ZodString;
     s: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type GetRecipeInputSuggestionsResponse = z.infer<typeof GetRecipeInputSuggestionsResponseSchema>;
-export declare const GetPlaylistAvailabilityRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetPlaylistAvailabilityRequest">;
-}, z.core.$strip>>;
-export type GetPlaylistAvailabilityRequest = z.infer<typeof GetPlaylistAvailabilityRequestSchema>;
 export declare const GetPlaylistAvailabilityResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"GetPlaylistAvailabilityResponse">;
     is_available: z.ZodBoolean;
 }, z.core.$strip>;
 export type GetPlaylistAvailabilityResponse = z.infer<typeof GetPlaylistAvailabilityResponseSchema>;
-export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateRecipeRequest">;
+export declare const RecipeDbBodySchema: z.ZodUnion<readonly [z.ZodObject<{
+    '@type': z.ZodLiteral<"CreateRecipeBody">;
     client_request_token: z.ZodOptional<z.ZodString>;
     tenant_id: z.ZodUUID;
     recipe_input: z.ZodObject<{
@@ -5677,64 +5587,8 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
         }, z.core.$strip>>>;
     }, z.core.$strip>;
     expires: z.ZodOptional<z.ZodISODateTime>;
-}, z.core.$strict>, z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetRecipeRequest">;
-}, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetRecipeLinkRequest">;
-}, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetRecipeInputRequest">;
-}, z.core.$strip>>, z.ZodObject<{
-    sort_dir: z.ZodOptional<z.ZodEnum<{
-        asc: "asc";
-        desc: "desc";
-    }>>;
-    max_results: z.ZodOptional<z.ZodNumber>;
-    next_token: z.ZodOptional<z.ZodString>;
-    '@type': z.ZodLiteral<"ListRecipeInputsRequest">;
-    validity: z.ZodOptional<z.ZodEnum<{
-        all: "all";
-        valid: "valid";
-        expired: "expired";
-        latest: "latest";
-        active: "active";
-    }>>;
-    publish_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    canvas_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    viewport_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    playlist_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    asset_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    sort_by: z.ZodOptional<z.ZodEnum<{
-        create_timestamp: "create_timestamp";
-        modify_timestamp: "modify_timestamp";
-        expiry_timestamp: "expiry_timestamp";
-        publisher_identity: "publisher_identity";
-    }>>;
-}, z.core.$strip>, z.ZodObject<{
-    validity: z.ZodOptional<z.ZodEnum<{
-        all: "all";
-        valid: "valid";
-        expired: "expired";
-    }>>;
-    sort_dir: z.ZodOptional<z.ZodEnum<{
-        asc: "asc";
-        desc: "desc";
-    }>>;
-    max_results: z.ZodOptional<z.ZodNumber>;
-    next_token: z.ZodOptional<z.ZodString>;
-    '@type': z.ZodLiteral<"ListRecipesRequest">;
-    recipe_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    publish_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    canvas_id: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
-    viewport_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    sort_by: z.ZodOptional<z.ZodEnum<{
-        create_timestamp: "create_timestamp";
-        modify_timestamp: "modify_timestamp";
-        expiry_timestamp: "expiry_timestamp";
-        publisher_identity: "publisher_identity";
-    }>>;
-}, z.core.$strip>, z.ZodObject<{
-    '@type': z.ZodLiteral<"CreatePlaylistRequest">;
+}, z.core.$strict>, z.ZodObject<{
+    '@type': z.ZodLiteral<"CreatePlaylistBody">;
     client_request_token: z.ZodOptional<z.ZodString>;
     tenant_id: z.ZodUUID;
     playlist_input: z.ZodObject<{
@@ -5847,18 +5701,8 @@ export declare const RecipeDbRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
         }, z.core.$strip>]>>;
         '@type': z.ZodLiteral<"PlaylistInput">;
     }, z.core.$strip>;
-}, z.core.$strip>, z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetPlaylistRequest">;
-}, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"ListPlaylistsRequest">;
-}, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetPlaylistSuggestionsRequest">;
-}, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetRecipeInputSuggestionsRequest">;
-}, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetPlaylistAvailabilityRequest">;
-}, z.core.$strip>>]>;
-export type RecipeDbRequest = z.infer<typeof RecipeDbRequestSchema>;
+}, z.core.$strip>]>;
+export type RecipeDbBody = z.infer<typeof RecipeDbBodySchema>;
 export declare const RecipeDbResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"CreateRecipeResponse">;
     recipe_outputs: z.ZodArray<z.ZodObject<{
